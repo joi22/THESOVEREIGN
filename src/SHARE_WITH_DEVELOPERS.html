@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Your GitHub Repository with Developers</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0c0a09;
+            color: #fafaf9;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #f59e0b;
+            border-bottom: 3px solid #f59e0b;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #fbbf24;
+            margin-top: 40px;
+            border-left: 5px solid #f59e0b;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #fcd34d;
+            margin-top: 25px;
+        }
+        .method {
+            background: #1c1917;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .method-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .method-number {
+            background: #f59e0b;
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .method-title {
+            font-size: 1.5em;
+            color: #f59e0b;
+            margin: 0;
+        }
+        .command-box {
+            background: #000;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        .command-box code {
+            color: #22c55e;
+            font-size: 1.1em;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f59e0b;
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .copy-btn:hover {
+            background: #fbbf24;
+        }
+        .copy-btn.copied {
+            background: #22c55e;
+        }
+        .warning {
+            background: #422006;
+            border-left: 5px solid #ef4444;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning h4 {
+            color: #ef4444;
+            margin-top: 0;
+        }
+        .success {
+            background: #052e16;
+            border-left: 5px solid #22c55e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success h4 {
+            color: #22c55e;
+            margin-top: 0;
+        }
+        .info {
+            background: #1e3a8a;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info h4 {
+            color: #60a5fa;
+            margin-top: 0;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #1c1917;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: #f59e0b;
+            color: #000;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #292524;
+        }
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        .yes {
+            color: #22c55e;
+            font-weight: bold;
+        }
+        .no {
+            color: #ef4444;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background: #f59e0b;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            margin: 10px 5px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            background: #fbbf24;
+        }
+        .step-number {
+            background: #f59e0b;
+            color: #000;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        ol, ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .screenshot-box {
+            background: #292524;
+            border: 2px dashed #f59e0b;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            color: #a8a29e;
+        }
+    </style>
+</head>
+<body>
+    <h1>🤝 Share Your GitHub Repository with Developers</h1>
+    <p style="font-size: 1.2em; color: #a8a29e;">How to give other developers access to your Sovereign Standard code</p>
+
+    <div class="info">
+        <h4>📋 What You'll Learn</h4>
+        <ul>
+            <li>How to add collaborators to your GitHub repository</li>
+            <li>Different permission levels (Read, Write, Admin)</li>
+            <li>How developers can clone and work on your code</li>
+            <li>Best practices for team collaboration</li>
+        </ul>
+    </div>
+
+    <!-- METHOD 1: PRIVATE REPO -->
+    <div class="method">
+        <div class="method-header">
+            <div class="method-number">1</div>
+            <div>
+                <h2 class="method-title">Add Collaborator (Private Repository)</h2>
+                <p style="color: #a8a29e; margin: 0;">Best for: Trusted developers, contractors, team members</p>
+            </div>
+        </div>
+
+        <div class="success">
+            <h4>✅ Best for Your Situation!</h4>
+            <p>Since your repository contains Supabase credentials and is likely private, this is the recommended method.</p>
+        </div>
+
+        <h3><span class="step-number">1</span>Go to Your Repository Settings</h3>
+        <ol>
+            <li>Go to your repository: <code>https://github.com/[your-username]/sovereign-standard</code></li>
+            <li>Click the <strong>Settings</strong> tab (⚙️ icon at the top)</li>
+            <li>In the left sidebar, click <strong>Collaborators and teams</strong></li>
+            <li>You may need to confirm your password</li>
+        </ol>
+
+        <h3><span class="step-number">2</span>Add the Developer</h3>
+        <ol>
+            <li>Click the <strong>Add people</strong> button (green button)</li>
+            <li>Enter the developer's GitHub username or email</li>
+            <li>Select their permission level (see table below)</li>
+            <li>Click <strong>Add [username] to this repository</strong></li>
+        </ol>
+
+        <div class="screenshot-box">
+            📸 You'll see a "Pending Invitation" until they accept
+        </div>
+
+        <h3>👥 Permission Levels Explained:</h3>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Permission</th>
+                    <th>Can Read Code</th>
+                    <th>Can Write/Commit</th>
+                    <th>Can Delete/Merge</th>
+                    <th>Can Manage Settings</th>
+                    <th>Recommended For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Read</strong></td>
+                    <td class="yes">✓ Yes</td>
+                    <td class="no">✗ No</td>
+                    <td class="no">✗ No</td>
+                    <td class="no">✗ No</td>
+                    <td>Auditors, reviewers</td>
+                </tr>
+                <tr>
+                    <td><strong>Write</strong></td>
+                    <td class="yes">✓ Yes</td>
+                    <td class="yes">✓ Yes</td>
+                    <td class="no">✗ No</td>
+                    <td class="no">✗ No</td>
+                    <td><strong>Developers, contractors</strong> 👈 Use this!</td>
+                </tr>
+                <tr>
+                    <td><strong>Admin</strong></td>
+                    <td class="yes">✓ Yes</td>
+                    <td class="yes">✓ Yes</td>
+                    <td class="yes">✓ Yes</td>
+                    <td class="yes">✓ Yes</td>
+                    <td>Co-owners, trusted partners</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info">
+            <h4>💡 Recommendation:</h4>
+            <p><strong>Use "Write" permission</strong> for most developers. They can:</p>
+            <ul>
+                <li>Clone the repository</li>
+                <li>Create branches</li>
+                <li>Commit and push code</li>
+                <li>Create pull requests</li>
+            </ul>
+            <p>But they <strong>cannot</strong> delete the repository or change critical settings.</p>
+        </div>
+
+        <h3><span class="step-number">3</span>Developer Accepts Invitation</h3>
+        <p>The developer will receive an email invitation. They need to:</p>
+        <ol>
+            <li>Click the link in the email, OR</li>
+            <li>Go to <code>https://github.com/[your-username]/sovereign-standard</code></li>
+            <li>Click <strong>Accept invitation</strong> at the top of the page</li>
+        </ol>
+
+        <div class="success">
+            <h4>✅ Done! They Now Have Access</h4>
+            <p>The developer can now clone and work on your repository.</p>
+        </div>
+    </div>
+
+    <!-- METHOD 2: PUBLIC REPO -->
+    <div class="method">
+        <div class="method-header">
+            <div class="method-number">2</div>
+            <div>
+                <h2 class="method-title">Make Repository Public</h2>
+                <p style="color: #a8a29e; margin: 0;">Best for: Open source projects, public portfolios</p>
+            </div>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ WARNING: Not Recommended for Your Project!</h4>
+            <p><strong>DO NOT use this method if:</strong></p>
+            <ul>
+                <li>Your code contains Supabase credentials (it does!)</li>
+                <li>You have any API keys or secrets</li>
+                <li>You want to keep the code private</li>
+            </ul>
+            <p><strong>Only use this if you want ANYONE to see and copy your code.</strong></p>
+        </div>
+
+        <p>If you still want to make it public:</p>
+        <ol>
+            <li>Go to repository Settings</li>
+            <li>Scroll to bottom → <strong>Danger Zone</strong></li>
+            <li>Click <strong>Change visibility</strong></li>
+            <li>Select <strong>Make public</strong></li>
+            <li>Type the repository name to confirm</li>
+        </ol>
+
+        <p>⚠️ <strong>Again, NOT recommended for this project!</strong></p>
+    </div>
+
+    <!-- HOW DEVELOPER CLONES -->
+    <div class="method">
+        <div class="method-header">
+            <div class="method-number">3</div>
+            <div>
+                <h2 class="method-title">How the Developer Gets Your Code</h2>
+                <p style="color: #a8a29e; margin: 0;">What to tell the developer</p>
+            </div>
+        </div>
+
+        <h3>📧 Message to Send the Developer:</h3>
+
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `Hi [Developer Name],
+
+I've added you as a collaborator to The Sovereign Standard repository.
+
+Repository: https://github.com/[your-username]/sovereign-standard
+
+Please accept the invitation (check your email or visit the repo).
+
+To get started:
+
+1. Clone the repository:
+   git clone https://github.com/[your-username]/sovereign-standard.git
+
+2. Navigate to the project:
+   cd sovereign-standard
+
+3. Install dependencies:
+   npm install
+
+4. Run development server:
+   npm run dev
+
+The project uses:
+- React + TypeScript + Tailwind CSS
+- Supabase (backend)
+- Firebase Hosting (deployment)
+
+Let me know if you need the Supabase credentials or have any questions!
+
+Thanks,
+[Your Name]`)">📋 Copy Message Template</button>
+            <code style="white-space: pre; display: block;">Hi [Developer Name],
+
+I've added you as a collaborator to The Sovereign Standard repository.
+
+Repository: https://github.com/[your-username]/sovereign-standard
+
+Please accept the invitation (check your email or visit the repo).
+
+To get started:
+
+1. Clone the repository:
+   git clone https://github.com/[your-username]/sovereign-standard.git
+
+2. Navigate to the project:
+   cd sovereign-standard
+
+3. Install dependencies:
+   npm install
+
+4. Run development server:
+   npm run dev
+
+The project uses:
+- React + TypeScript + Tailwind CSS
+- Supabase (backend)
+- Firebase Hosting (deployment)
+
+Let me know if you need the Supabase credentials or have any questions!
+
+Thanks,
+[Your Name]</code>
+        </div>
+
+        <h3>Commands the Developer Will Use:</h3>
+
+        <h4>1️⃣ Clone the repository:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git clone https://github.com/[your-username]/sovereign-standard.git')">📋 Copy</button>
+            <code>git clone https://github.com/[your-username]/sovereign-standard.git</code>
+        </div>
+
+        <h4>2️⃣ Navigate to project:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'cd sovereign-standard')">📋 Copy</button>
+            <code>cd sovereign-standard</code>
+        </div>
+
+        <h4>3️⃣ Install dependencies:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'npm install')">📋 Copy</button>
+            <code>npm install</code>
+        </div>
+
+        <h4>4️⃣ Run development server:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'npm run dev')">📋 Copy</button>
+            <code>npm run dev</code>
+        </div>
+
+        <div class="success">
+            <h4>✅ Developer Can Now Work on Your Code!</h4>
+            <p>They can make changes, commit, and push updates.</p>
+        </div>
+    </div>
+
+    <!-- COLLABORATION WORKFLOW -->
+    <div class="method">
+        <div class="method-header">
+            <div class="method-number">4</div>
+            <div>
+                <h2 class="method-title">Team Collaboration Workflow</h2>
+                <p style="color: #a8a29e; margin: 0;">Best practices for working together</p>
+            </div>
+        </div>
+
+        <h3>🔄 Recommended Git Workflow:</h3>
+
+        <h4>Developer Makes Changes:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `# 1. Create a new branch for their work
+git checkout -b feature/new-feature-name
+
+# 2. Make code changes
+# (edit files)
+
+# 3. Stage and commit changes
+git add .
+git commit -m "Add new feature description"
+
+# 4. Push to GitHub
+git push origin feature/new-feature-name`)">📋 Copy Workflow</button>
+            <code style="white-space: pre; display: block;"># 1. Create a new branch for their work
+git checkout -b feature/new-feature-name
+
+# 2. Make code changes
+# (edit files)
+
+# 3. Stage and commit changes
+git add .
+git commit -m "Add new feature description"
+
+# 4. Push to GitHub
+git push origin feature/new-feature-name</code>
+        </div>
+
+        <h4>Create Pull Request:</h4>
+        <ol>
+            <li>Developer goes to GitHub repository</li>
+            <li>Clicks <strong>Pull requests</strong> tab</li>
+            <li>Clicks <strong>New pull request</strong></li>
+            <li>Selects their branch → main</li>
+            <li>Writes description of changes</li>
+            <li>Clicks <strong>Create pull request</strong></li>
+        </ol>
+
+        <h4>You Review and Merge:</h4>
+        <ol>
+            <li>You receive notification of pull request</li>
+            <li>Review the code changes</li>
+            <li>Add comments or request changes (if needed)</li>
+            <li>Click <strong>Merge pull request</strong> when satisfied</li>
+            <li>Click <strong>Confirm merge</strong></li>
+        </ol>
+
+        <div class="info">
+            <h4>💡 Why Use Branches?</h4>
+            <ul>
+                <li><strong>Safety:</strong> Developer can't break main code</li>
+                <li><strong>Review:</strong> You can review changes before merging</li>
+                <li><strong>Organization:</strong> Each feature/fix is isolated</li>
+                <li><strong>Rollback:</strong> Easy to undo if something goes wrong</li>
+            </ul>
+        </div>
+
+        <h3>📜 Branch Naming Conventions:</h3>
+        <ul>
+            <li><code>feature/add-payment-system</code> - New features</li>
+            <li><code>fix/oauth-403-error</code> - Bug fixes</li>
+            <li><code>update/styling-changes</code> - Updates/improvements</li>
+            <li><code>refactor/cleanup-code</code> - Code refactoring</li>
+        </ul>
+    </div>
+
+    <!-- MANAGING ACCESS -->
+    <div class="method">
+        <div class="method-header">
+            <div class="method-number">5</div>
+            <div>
+                <h2 class="method-title">Managing Collaborators</h2>
+                <p style="color: #a8a29e; margin: 0;">Add, remove, or change permissions</p>
+            </div>
+        </div>
+
+        <h3>View Current Collaborators:</h3>
+        <ol>
+            <li>Go to repository <strong>Settings</strong></li>
+            <li>Click <strong>Collaborators and teams</strong></li>
+            <li>See list of all people with access</li>
+        </ol>
+
+        <h3>Change Permissions:</h3>
+        <ol>
+            <li>Find the collaborator in the list</li>
+            <li>Click the dropdown next to their name</li>
+            <li>Select new permission level (Read, Write, Admin)</li>
+            <li>Changes are immediate</li>
+        </ol>
+
+        <h3>Remove Access:</h3>
+        <ol>
+            <li>Find the collaborator in the list</li>
+            <li>Click <strong>Remove</strong> button</li>
+            <li>Confirm removal</li>
+            <li>They immediately lose access</li>
+        </ol>
+
+        <div class="warning">
+            <h4>⚠️ When to Remove Access:</h4>
+            <ul>
+                <li>Project completed</li>
+                <li>Contractor contract ended</li>
+                <li>Developer left the team</li>
+                <li>Security concerns</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PROTECTING SECRETS -->
+    <div class="method">
+        <div class="method-header">
+            <div class="method-number">6</div>
+            <div>
+                <h2 class="method-title">Protecting Secrets & Credentials</h2>
+                <p style="color: #a8a29e; margin: 0;">Keep sensitive data safe</p>
+            </div>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ CRITICAL: Your Supabase Credentials Are in the Code!</h4>
+            <p>The file <code>utils/supabase/info.tsx</code> contains:</p>
+            <ul>
+                <li>Supabase Project ID</li>
+                <li>Public Anon Key</li>
+            </ul>
+            <p><strong>This means anyone with repository access can see them!</strong></p>
+        </div>
+
+        <h3>🔒 Best Practice: Use Environment Variables</h3>
+
+        <p>For maximum security, you should move credentials to environment variables:</p>
+
+        <h4>1️⃣ Create a .env file (locally, NOT in Git):</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `VITE_SUPABASE_PROJECT_ID=scmkektkoqjaumjrcghh
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`)">📋 Copy</button>
+            <code>VITE_SUPABASE_PROJECT_ID=scmkektkoqjaumjrcghh
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code>
+        </div>
+
+        <h4>2️⃣ Update utils/supabase/info.tsx:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `export const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID
+export const publicAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY`)">📋 Copy</button>
+            <code>export const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID
+export const publicAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY</code>
+        </div>
+
+        <h4>3️⃣ Make sure .env is in .gitignore:</h4>
+        <p>Your .gitignore should already have:</p>
+        <div class="command-box">
+            <code>.env
+.env.local
+.env.*.local</code>
+        </div>
+
+        <h4>4️⃣ Share .env with trusted developers separately:</h4>
+        <p>Send the .env file contents via:</p>
+        <ul>
+            <li>Encrypted email</li>
+            <li>Secure messaging (Signal, WhatsApp)</li>
+            <li>Password manager (1Password, LastPass)</li>
+            <li><strong>NOT via GitHub!</strong></li>
+        </ul>
+
+        <div class="info">
+            <h4>💡 What to Tell the Developer:</h4>
+            <p>"After cloning, create a <code>.env</code> file in the root directory. I'll send you the contents separately via [secure method]."</p>
+        </div>
+    </div>
+
+    <!-- QUICK REFERENCE -->
+    <div class="method" style="border-color: #22c55e;">
+        <div class="method-header">
+            <div class="method-number">📋</div>
+            <div>
+                <h2 class="method-title">Quick Reference</h2>
+            </div>
+        </div>
+
+        <h3>To Add a Developer:</h3>
+        <ol>
+            <li>Go to repo → Settings → Collaborators and teams</li>
+            <li>Click "Add people"</li>
+            <li>Enter their GitHub username</li>
+            <li>Choose "Write" permission</li>
+            <li>Click "Add"</li>
+        </ol>
+
+        <h3>What to Send Them:</h3>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `Repository: https://github.com/[your-username]/sovereign-standard
+
+Commands to get started:
+git clone https://github.com/[your-username]/sovereign-standard.git
+cd sovereign-standard
+npm install
+npm run dev
+
+I'll send you the .env file separately.`)">📋 Copy</button>
+            <code style="white-space: pre;">Repository: https://github.com/[your-username]/sovereign-standard
+
+Commands to get started:
+git clone https://github.com/[your-username]/sovereign-standard.git
+cd sovereign-standard
+npm install
+npm run dev
+
+I'll send you the .env file separately.</code>
+        </div>
+
+        <h3>Repository URL:</h3>
+        <p style="font-size: 1.2em;">
+            <code>https://github.com/[your-username]/sovereign-standard</code>
+        </p>
+
+        <h3>Recommended Permissions:</h3>
+        <ul>
+            <li><strong>Developers/Contractors:</strong> Write</li>
+            <li><strong>Reviewers/Auditors:</strong> Read</li>
+            <li><strong>Trusted Partners:</strong> Admin</li>
+        </ul>
+    </div>
+
+    <div class="success" style="margin: 40px 0; padding: 40px; text-align: center;">
+        <h2 style="color: #22c55e; margin: 0 0 20px 0;">🎉 You're Ready to Collaborate!</h2>
+        <p style="font-size: 1.1em;">You now know how to share your GitHub repository with developers and manage team access.</p>
+    </div>
+
+    <script>
+        function copyCode(button, code) {
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+
+    <div style="text-align: center; margin: 40px 0; padding: 20px; background: #1c1917; border-radius: 8px;">
+        <a href="https://github.com" target="_blank" class="btn-primary">🌐 Go to GitHub</a>
+        <button class="btn-primary" onclick="window.print()">🖨️ Print This Guide</button>
+    </div>
+
+</body>
+</html>

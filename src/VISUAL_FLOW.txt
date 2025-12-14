@@ -1,0 +1,367 @@
+================================================================================
+                    THE SOVEREIGN STANDARD - DEPLOYMENT FLOW
+================================================================================
+
+
+                          WHERE ARE YOU NOW?
+                          ==================
+
+    ┌─────────────────────────────────────────────────────────┐
+    │  Just downloaded from Figma Make?                       │
+    │  OR                                                      │
+    │  Viewing code on GitHub?                                │
+    └────────────────────────┬────────────────────────────────┘
+                             │
+                             ▼
+                   ┌─────────────────────┐
+                   │  IMAGES ARE MISSING! │ ◄── THIS IS YOUR PROBLEM
+                   └─────────────────────┘
+                             │
+              Read: ANSWER_TO_YOUR_QUESTION.md
+                             │
+                             ▼
+
+
+                        FIX IMAGES FIRST!
+                        =================
+
+         ┌──────────────────────────────────────────┐
+         │  Option 1: Run Setup Script (FASTEST)    │
+         ├──────────────────────────────────────────┤
+         │  $ ./setup-images.sh                     │
+         │  Choose "1" for Unsplash placeholders    │
+         │  ✓ Takes 30 seconds                      │
+         │  ✓ High-quality images                   │
+         │  ⚠️  Temporary (replace later)            │
+         └────────────────┬─────────────────────────┘
+                          │
+              ┌───────────┴───────────┐
+              │                       │
+              ▼                       ▼
+    ┌─────────────────────┐  ┌──────────────────────┐
+    │  Option 2:          │  │  Option 3:           │
+    │  Export from Figma  │  │  Use Your Own        │
+    ├─────────────────────┤  ├──────────────────────┤
+    │  ✓ Best quality     │  │  ✓ Full control      │
+    │  ✗ Need Figma       │  │  ✓ Any images        │
+    └─────────────────────┘  └──────────────────────┘
+              │                       │
+              └───────────┬───────────┘
+                          │
+                          ▼
+                ┌──────────────────┐
+                │  Verify Images:  │
+                │  ls -la src/     │
+                │    assets/*.png  │
+                └────────┬─────────┘
+                         │
+                         ▼
+              ┌──────────────────────┐
+              │  Should see 4 files: │
+              │  ✓ 6559e7c5...png   │
+              │  ✓ 6bed8ac...png    │
+              │  ✓ c075fd2b...png   │
+              │  ✓ ff4669d...png    │
+              └──────────┬───────────┘
+                         │
+                         ▼
+
+
+                  DEPLOYMENT DECISION
+                  ===================
+
+           Do you have a Google Cloud VM already?
+                         │
+         ┌───────────────┴───────────────┐
+         │                               │
+         ▼                               ▼
+      [YES]                           [NO]
+         │                               │
+         │              ┌────────────────┘
+         │              │
+         │              ▼
+         │    ┌────────────────────────┐
+         │    │  Follow Part 2-3 of:   │
+         │    │  START_HERE_COMPLETE   │
+         │    │  - Create VM           │
+         │    │  - Reserve static IP   │
+         │    │  - Configure DNS       │
+         │    │  - Install software    │
+         │    └────────────┬───────────┘
+         │                 │
+         └────────┬────────┘
+                  │
+                  ▼
+
+
+                  PUSH TO GITHUB
+                  ==============
+
+         ┌──────────────────────────────┐
+         │  $ git init                  │
+         │  $ git add .                 │
+         │  $ git commit -m "Initial"   │
+         │  $ git remote add origin ... │
+         │  $ git push -u origin main   │
+         └────────────┬─────────────────┘
+                      │
+                      ▼
+
+
+                 DEPLOY TO SERVER
+                 ================
+
+         ┌──────────────────────────────┐
+         │  SSH to server:              │
+         │  $ ssh harriscj@SERVER_IP    │
+         └────────────┬─────────────────┘
+                      │
+                      ▼
+         ┌──────────────────────────────┐
+         │  Clone repository:           │
+         │  $ git clone ...             │
+         │  $ cd sovray                 │
+         └────────────┬─────────────────┘
+                      │
+                      ▼
+         ┌──────────────────────────────┐
+         │  Build & Deploy:             │
+         │  $ npm install               │
+         │  $ npm run build             │
+         │  $ sudo cp -r build/* /var/  │
+         │    www/sovray/               │
+         └────────────┬─────────────────┘
+                      │
+                      ▼
+         ┌──────────────────────────────┐
+         │  Configure Nginx             │
+         │  (See START_HERE_COMPLETE)   │
+         └────────────┬─────────────────┘
+                      │
+                      ▼
+         ┌──────────────────────────────┐
+         │  Enable SSL:                 │
+         │  $ sudo certbot --nginx ...  │
+         └────────────┬─────────────────┘
+                      │
+                      ▼
+
+
+                   TEST & VERIFY
+                   =============
+
+         ┌──────────────────────────────┐
+         │  Visit: https://sovray.com   │
+         ├──────────────────────────────┤
+         │  ✓ Site loads                │
+         │  ✓ Images display            │
+         │  ✓ Green padlock (SSL)       │
+         │  ✓ Google OAuth works        │
+         │  ✓ Email signup works        │
+         │  ✓ Mobile responsive         │
+         └────────────┬─────────────────┘
+                      │
+                      ▼
+
+              ┌─────────────────┐
+              │  🎉 SUCCESS!    │
+              │  Site is live!  │
+              └─────────────────┘
+
+
+================================================================================
+
+
+                      TROUBLESHOOTING FLOWCHART
+                      =========================
+
+
+           Something not working?
+                    │
+     ┌──────────────┼──────────────┐
+     │              │              │
+     ▼              ▼              ▼
+┌─────────┐   ┌──────────┐   ┌─────────┐
+│ Images  │   │   Site   │   │  OAuth  │
+│ Broken  │   │  Won't   │   │  Fails  │
+│         │   │   Load   │   │         │
+└────┬────┘   └────┬─────┘   └────┬────┘
+     │             │              │
+     ▼             ▼              ▼
+┌─────────┐   ┌──────────┐   ┌─────────┐
+│ Check:  │   │ Check:   │   │ Check:  │
+│ src/    │   │ Nginx    │   │ Google  │
+│ assets/ │   │ status & │   │ Console │
+│ has 4   │   │ logs     │   │ origins │
+│ PNG     │   │          │   │ & URIs  │
+│ files   │   │          │   │         │
+└────┬────┘   └────┬─────┘   └────┬────┘
+     │             │              │
+     ▼             ▼              ▼
+┌─────────┐   ┌──────────┐   ┌─────────┐
+│ Missing?│   │ Errors?  │   │ Wrong?  │
+│ Run:    │   │ Restart: │   │ Update  │
+│ setup-  │   │ sudo     │   │ & wait  │
+│ images  │   │ systemctl│   │ 5 min   │
+│ .sh     │   │ restart  │   │         │
+└─────────┘   └──────────┘   └─────────┘
+
+
+================================================================================
+
+
+                        FUTURE UPDATES FLOW
+                        ===================
+
+    ┌────────────────────────────────────┐
+    │  Make changes locally              │
+    │  $ vim App.tsx                     │
+    └─────────────┬──────────────────────┘
+                  │
+                  ▼
+    ┌────────────────────────────────────┐
+    │  Test locally                      │
+    │  $ npm run dev                     │
+    │  Visit http://localhost:3000       │
+    └─────────────┬──────────────────────┘
+                  │
+                  ▼
+    ┌────────────────────────────────────┐
+    │  Commit & push                     │
+    │  $ git add .                       │
+    │  $ git commit -m "Update"          │
+    │  $ git push                        │
+    └─────────────┬──────────────────────┘
+                  │
+                  ▼
+    ┌────────────────────────────────────┐
+    │  SSH to server                     │
+    │  $ ssh harriscj@SERVER_IP          │
+    └─────────────┬──────────────────────┘
+                  │
+                  ▼
+    ┌────────────────────────────────────┐
+    │  Quick deploy                      │
+    │  $ cd ~/sovray                     │
+    │  $ ./server-deploy.sh              │
+    │                                    │
+    │  OR manually:                      │
+    │  $ git pull                        │
+    │  $ npm install                     │
+    │  $ npm run build                   │
+    │  $ sudo cp -r build/* /var/www/... │
+    └─────────────┬──────────────────────┘
+                  │
+                  ▼
+    ┌────────────────────────────────────┐
+    │  Verify                            │
+    │  Visit https://sovray.com          │
+    │  Test your changes                 │
+    └────────────────────────────────────┘
+
+
+================================================================================
+
+
+                          DECISION TREE
+                          =============
+
+START HERE:
+    │
+    ├─→ "I just downloaded the project"
+    │   └─→ Read: ANSWER_TO_YOUR_QUESTION.md
+    │       └─→ Run: ./setup-images.sh
+    │           └─→ Follow: START_HERE_COMPLETE.md
+    │
+    ├─→ "My images are broken/white squares"
+    │   └─→ Read: WHY_IMAGES_MISSING.txt
+    │       └─→ Run: ./setup-images.sh
+    │           └─→ Rebuild: npm run build
+    │
+    ├─→ "I need to deploy to a new server"
+    │   └─→ Follow: START_HERE_COMPLETE.md
+    │       (All parts, don't skip anything)
+    │
+    ├─→ "I need to update my deployed site"
+    │   └─→ Test locally first
+    │       └─→ Push to GitHub
+    │           └─→ Run: ./server-deploy.sh on server
+    │
+    ├─→ "Google OAuth isn't working"
+    │   └─→ Check: Google Cloud Console
+    │       └─→ Authorized origins: https://sovray.com
+    │           └─→ Redirect URI: Supabase callback
+    │
+    ├─→ "I deleted my VM and need to start over"
+    │   └─→ You are here! 👋
+    │       └─→ Follow: START_HERE_COMPLETE.md
+    │           └─→ Don't skip Part 1 (images)!
+    │
+    └─→ "I'm completely lost"
+        └─→ Read: DOCUMENTATION_INDEX.md
+            └─→ Find the guide you need
+                └─→ Follow it step-by-step
+
+
+================================================================================
+
+
+                        TIME ESTIMATES
+                        ==============
+
+    Task                          Time        Difficulty
+    ────────────────────────────────────────────────────
+    Fix images (setup script)     5 min       Easy ⭐
+    Push to GitHub                10 min      Easy ⭐
+    Create new VM                 15 min      Medium ⭐⭐
+    Configure DNS                 10 min      Easy ⭐
+    Install server software       15 min      Medium ⭐⭐
+    Deploy code                   20 min      Medium ⭐⭐
+    Configure Nginx               15 min      Medium ⭐⭐
+    Enable SSL                    10 min      Easy ⭐
+    Test & verify                 15 min      Easy ⭐
+    ────────────────────────────────────────────────────
+    TOTAL (first time)            ~2 hours    Medium ⭐⭐
+
+    Future updates:               5-10 min    Easy ⭐
+
+
+================================================================================
+
+
+                         CRITICAL POINTS
+                         ===============
+
+    1. ⚠️  IMAGES ARE THE #1 ISSUE
+       → Always fix images FIRST before deploying
+       → Use setup-images.sh for quick fix
+    
+    2. ⚠️  DNS TAKES TIME
+       → Wait 5-10 minutes after updating DNS
+       → Can't get SSL until DNS works
+    
+    3. ⚠️  TEST LOCALLY FIRST
+       → Always run npm run dev before deploying
+       → Catch errors early
+    
+    4. ⚠️  GOOGLE OAUTH NEEDS SOVRAY.COM
+       → Must update authorized origins
+       → Must include sovray.com (not IP address)
+    
+    5. ⚠️  BACKUP IS IMPORTANT
+       → Code is on GitHub (safe)
+       → But also backup /var/www/sovray on server
+
+
+================================================================================
+
+                      READY TO START?
+
+    Step 1: ./setup-images.sh
+    Step 2: Read START_HERE_COMPLETE.md
+    Step 3: Follow it exactly, don't skip steps
+    Step 4: Use DEPLOYMENT_CHECKLIST.md to verify
+
+                       Good luck! 🚀
+
+================================================================================

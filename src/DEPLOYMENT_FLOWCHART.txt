@@ -1,0 +1,310 @@
+================================================================================
+                    SOVEREIGN STANDARD DEPLOYMENT FLOWCHART
+================================================================================
+
+                           START: Need to Deploy
+                                     |
+                                     v
+                         Do you have Supabase CLI?
+                                     |
+                    +----------------+----------------+
+                    |                                 |
+                   YES                               NO
+                    |                                 |
+                    v                                 v
+         Want automated script?              Want to install CLI?
+                    |                                 |
+         +----------+----------+           +----------+----------+
+         |                     |           |                     |
+        YES                   NO          YES                   NO
+         |                     |           |                     |
+         v                     v           v                     v
+   Run deploy.sh        Use manual    Install CLI         Use Dashboard
+   or deploy.bat         commands     (see below)           Method
+         |                     |           |                     |
+         |                     |           +---> Back to         |
+         |                     |                "Want            |
+         |                     |               automated?"       |
+         |                     |                                 |
+         +----------+----------+                                 |
+                    |                                            |
+                    v                                            v
+         Deployment Complete <------------------------ Deployment Complete
+                    |
+                    v
+         Test with test-endpoints script
+                    |
+         +----------+----------+
+         |                     |
+      PASS                   FAIL
+         |                     |
+         v                     v
+   Open sovray.com      Check TROUBLESHOOTING.md
+   and enjoy!                  |
+         |                     v
+         v                Fix issues
+    SUCCESS! 🎉               |
+                              v
+                    Re-run deployment
+                              |
+                              v
+                    Test again --> PASS --> SUCCESS! 🎉
+
+================================================================================
+                          DETAILED DECISION TREE
+================================================================================
+
+QUESTION 1: What's your experience level?
+│
+├─ Beginner / Want easiest method
+│  └─> READ: START_HERE.md
+│     └─> RUN: deploy.sh or deploy.bat
+│        └─> IF ERROR: Check TROUBLESHOOTING.md
+│
+├─ Intermediate / Familiar with CLI
+│  └─> READ: QUICK_DEPLOY.md
+│     └─> RUN: Manual CLI commands
+│        └─> IF ERROR: Check TROUBLESHOOTING.md
+│
+└─ Advanced / Want full control
+   └─> READ: DEPLOYMENT_GUIDE.md
+      └─> CHOOSE: CLI or Dashboard
+         └─> FOLLOW: DEPLOYMENT_CHECKLIST.md
+
+================================================================================
+                         METHOD COMPARISON
+================================================================================
+
+AUTOMATED SCRIPT (deploy.sh / deploy.bat)
+───────────────────────────────────────────────────────────────────────────
+  Difficulty:        ★☆☆☆☆  (Easiest)
+  Time Required:     2-5 minutes
+  Prerequisites:     Supabase CLI installed
+  Best For:          First-time deployers, quick deployment
+  Steps:             1 command
+  Documentation:     START_HERE.md, QUICK_DEPLOY.md
+
+  PROS:                          CONS:
+  ✅ Fully automated             ⚠️ Requires CLI installation
+  ✅ Built-in verification       ⚠️ Less control over process
+  ✅ Clear success/error msgs    
+  ✅ Fastest method
+  
+  COMMAND:
+    Mac/Linux:  chmod +x deploy.sh && ./deploy.sh
+    Windows:    deploy.bat
+
+───────────────────────────────────────────────────────────────────────────
+
+MANUAL CLI DEPLOYMENT
+───────────────────────────────────────────────────────────────────────────
+  Difficulty:        ★★☆☆☆  (Easy)
+  Time Required:     3-7 minutes
+  Prerequisites:     Supabase CLI installed
+  Best For:          Developers, those wanting more control
+  Steps:             3 commands
+  Documentation:     QUICK_DEPLOY.md, DEPLOYMENT_GUIDE.md
+
+  PROS:                          CONS:
+  ✅ Full control                ⚠️ Requires CLI installation
+  ✅ See each step               ⚠️ Manual verification
+  ✅ Easy to debug               ⚠️ More commands to run
+  ✅ Standard workflow
+  
+  COMMANDS:
+    1. npm install -g supabase
+    2. supabase login
+    3. supabase functions deploy make-server-4240c378 --project-ref scmkektkoqjaumjrcghh
+
+───────────────────────────────────────────────────────────────────────────
+
+DASHBOARD DEPLOYMENT
+───────────────────────────────────────────────────────────────────────────
+  Difficulty:        ★★★☆☆  (Moderate)
+  Time Required:     5-10 minutes
+  Prerequisites:     None (browser only)
+  Best For:          No CLI access, visual interface preference
+  Steps:             5 steps
+  Documentation:     DEPLOYMENT_GUIDE.md (Option 2)
+
+  PROS:                          CONS:
+  ✅ No CLI required             ⚠️ Manual code copying
+  ✅ Visual interface            ⚠️ More steps
+  ✅ See code as you deploy      ⚠️ Harder to automate
+  ✅ Browser-based               ⚠️ Slower process
+  
+  STEPS:
+    1. Open Supabase Dashboard
+    2. Navigate to Edge Functions
+    3. Copy code from project files
+    4. Paste into editor
+    5. Click Deploy
+
+================================================================================
+                        TROUBLESHOOTING DECISION TREE
+================================================================================
+
+GETTING ERROR?
+│
+├─ "Failed to fetch"
+│  └─> Function not deployed
+│     └─> ACTION: Deploy the function
+│        └─> SEE: TROUBLESHOOTING.md #7
+│
+├─ "HTTP error! status: 405"
+│  └─> Function endpoint missing
+│     └─> ACTION: Deploy the function
+│        └─> SEE: TROUBLESHOOTING.md #6
+│
+├─ "Supabase CLI not found"
+│  └─> CLI not installed
+│     └─> ACTION: npm install -g supabase
+│        └─> SEE: TROUBLESHOOTING.md #1
+│
+├─ "Not authenticated"
+│  └─> Not logged in to Supabase
+│     └─> ACTION: supabase login
+│        └─> SEE: TROUBLESHOOTING.md #2
+│
+├─ "Project not linked"
+│  └─> Local project not connected
+│     └─> ACTION: supabase link --project-ref scmkektkoqjaumjrcghh
+│        └─> SEE: TROUBLESHOOTING.md #3
+│
+├─ "404 Not Found" after deployment
+│  └─> Function still deploying or name wrong
+│     └─> ACTION: Wait 30 sec, verify name
+│        └─> SEE: TROUBLESHOOTING.md #5
+│
+└─ Other error
+   └─> ACTION: Check TROUBLESHOOTING.md for full list
+      └─> OR: View function logs: supabase functions logs make-server-4240c378
+
+================================================================================
+                         VERIFICATION FLOWCHART
+================================================================================
+
+                        Deployment Complete
+                               |
+                               v
+                    Test Health Endpoint
+              curl .../make-server-4240c378/health
+                               |
+                  +------------+------------+
+                  |                         |
+              Returns                    Returns
+           {"status":"ok"}               Error/Timeout
+                  |                         |
+                  v                         v
+            DEPLOYMENT                   DEPLOYMENT
+              SUCCESS                     FAILED
+                  |                         |
+                  v                         v
+           Run test-endpoints          Check Logs
+               script                supabase functions
+                  |                  logs make-server...
+                  |                         |
+       +----------+----------+              v
+       |                     |         Fix Issues
+   All tests              Some                |
+     PASS                 FAIL                v
+       |                     |           Re-deploy
+       v                     v                |
+  Open browser      Check specific           v
+  Test at           failing endpoint   Back to Test
+  sovray.com              |             Health Endpoint
+       |                  v
+       |            TROUBLESHOOTING.md
+       |
+       v
+   ┌─────────────────────────────────────┐
+   │  ✅ Login works                     │
+   │  ✅ Terms checkbox enforced         │
+   │  ✅ Google OAuth shows sovray.com   │
+   │  ✅ Manifesto signatures work       │
+   │  ✅ Intel feed loads                │
+   └─────────────────────────────────────┘
+                  |
+                  v
+          🎉 SUCCESS! 🎉
+        Platform is LIVE!
+
+================================================================================
+                          QUICK REFERENCE
+================================================================================
+
+DEPLOY NOW (Choose One):
+  ▸ Automated:  ./deploy.sh  or  deploy.bat
+  ▸ Manual CLI: supabase functions deploy make-server-4240c378 --project-ref scmkektkoqjaumjrcghh
+  ▸ Dashboard:  https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh/functions
+
+TEST DEPLOYMENT:
+  ▸ Health:     curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/health
+  ▸ Automated:  ./test-endpoints.sh  or  test-endpoints.bat
+
+VIEW LOGS:
+  ▸ Real-time:  supabase functions logs make-server-4240c378 --follow
+  ▸ Recent:     supabase functions logs make-server-4240c378
+
+GET HELP:
+  ▸ Quick:      QUICK_DEPLOY.md
+  ▸ Detailed:   DEPLOYMENT_GUIDE.md
+  ▸ Errors:     TROUBLESHOOTING.md
+  ▸ Checklist:  DEPLOYMENT_CHECKLIST.md
+
+================================================================================
+                         RECOMMENDED PATH
+================================================================================
+
+FOR MOST USERS:
+
+  1. Open terminal/command prompt
+  2. Navigate to project directory
+  3. Run: deploy.sh (Mac/Linux) or deploy.bat (Windows)
+  4. Wait for "Deployment Successful" message
+  5. Run: test-endpoints.sh (Mac/Linux) or test-endpoints.bat (Windows)
+  6. Open https://sovray.com in browser
+  7. Test login and features
+  8. Done! 🎉
+
+ESTIMATED TIME: 5-10 minutes total
+
+================================================================================
+                         DOCUMENTATION MAP
+================================================================================
+
+                           INDEX.md
+                               │
+                               │ (Overview of all docs)
+                               │
+              ┌────────────────┼────────────────┐
+              │                │                │
+              v                v                v
+        START_HERE.md   QUICK_DEPLOY.md   DEPLOYMENT_GUIDE.md
+        (Quickstart)     (Fast cmds)      (Comprehensive)
+              │                │                │
+              └────────────────┼────────────────┘
+                               │
+                               v
+                      DEPLOYMENT_CHECKLIST.md
+                       (Step-by-step guide)
+                               │
+              ┌────────────────┼────────────────┐
+              │                                 │
+              v                                 v
+      TROUBLESHOOTING.md                README_DEPLOYMENT.md
+      (Error solutions)                 (Context & overview)
+              │
+              v
+      DEPLOYMENT_SUMMARY.txt
+      (Printable reference)
+
+================================================================================
+
+CURRENT STATUS: Ready to Deploy ✅
+
+NEXT ACTION: Choose deployment method above and execute!
+
+TIME TO LAUNCH: ~5 minutes
+
+================================================================================

@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy to Google Cloud - Step by Step</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0c0a09;
+            color: #fafaf9;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #f59e0b;
+            border-bottom: 3px solid #f59e0b;
+            padding-bottom: 15px;
+            font-size: 2.5em;
+        }
+        h2 {
+            color: #fbbf24;
+            margin-top: 40px;
+            font-size: 2em;
+            border-left: 5px solid #f59e0b;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #fcd34d;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .phase {
+            background: #1c1917;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .phase-number {
+            background: #f59e0b;
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .phase-title {
+            font-size: 1.8em;
+            color: #f59e0b;
+            margin: 0;
+        }
+        .command-box {
+            background: #000;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        .command-box code {
+            color: #22c55e;
+            font-size: 1.1em;
+        }
+        .copy-code-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f59e0b;
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .copy-code-btn:hover {
+            background: #fbbf24;
+        }
+        .copy-code-btn.copied {
+            background: #22c55e;
+        }
+        .warning {
+            background: #422006;
+            border-left: 5px solid #ef4444;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning h4 {
+            color: #ef4444;
+            margin-top: 0;
+        }
+        .success {
+            background: #052e16;
+            border-left: 5px solid #22c55e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success h4 {
+            color: #22c55e;
+            margin-top: 0;
+        }
+        .info {
+            background: #1e3a8a;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info h4 {
+            color: #60a5fa;
+            margin-top: 0;
+        }
+        .checklist {
+            background: #292524;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .checklist-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: #1c1917;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .checklist-item:hover {
+            background: #44403c;
+        }
+        .checklist-item.checked {
+            background: #052e16;
+            border-left: 4px solid #22c55e;
+        }
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #f59e0b;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .checkbox.checked {
+            background: #22c55e;
+            border-color: #22c55e;
+        }
+        .dns-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #1c1917;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .dns-table th {
+            background: #f59e0b;
+            color: #000;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .dns-table td {
+            padding: 15px;
+            border-bottom: 1px solid #292524;
+        }
+        .dns-table tr:last-child td {
+            border-bottom: none;
+        }
+        .dns-table code {
+            background: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #22c55e;
+        }
+        .step-number {
+            background: #f59e0b;
+            color: #000;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .progress-tracker {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1c1917;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 250px;
+            z-index: 1000;
+        }
+        .progress-tracker h3 {
+            margin-top: 0;
+            color: #f59e0b;
+        }
+        .progress-bar-container {
+            background: #292524;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .time-estimate {
+            background: #292524;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: #a8a29e;
+        }
+        .credential-box {
+            background: #422006;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .credential-box h4 {
+            color: #f59e0b;
+            margin-top: 0;
+        }
+        .credential-box code {
+            background: #000;
+            padding: 8px 12px;
+            border-radius: 4px;
+            color: #22c55e;
+            display: block;
+            margin: 8px 0;
+            word-break: break-all;
+        }
+        .btn-primary {
+            background: #f59e0b;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            margin: 10px 5px;
+        }
+        .btn-primary:hover {
+            background: #fbbf24;
+        }
+        .screenshot-placeholder {
+            background: #292524;
+            border: 2px dashed #f59e0b;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            color: #a8a29e;
+        }
+        ol, ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #93c5fd;
+            text-decoration: underline;
+        }
+        .collapsible {
+            background: #292524;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+        .collapsible:hover {
+            background: #44403c;
+        }
+        .collapsible-content {
+            display: none;
+            padding: 20px;
+            background: #1c1917;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .collapsible-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-tracker">
+        <h3>📊 Deployment Progress</h3>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="overallProgress">0%</div>
+        </div>
+        <p><span id="phaseCount">0</span> of 7 phases complete</p>
+        <div class="time-estimate">
+            ⏱️ Est. time left: <span id="timeLeft">~40 min</span>
+        </div>
+    </div>
+
+    <h1>🚀 Deploy The Sovereign Standard to Google Cloud</h1>
+    <p style="font-size: 1.2em; color: #a8a29e;">Complete step-by-step guide to deploy to <strong style="color: #f59e0b;">TheSovereignStandard.com</strong></p>
+
+    <div class="info">
+        <h4>📋 What You'll Accomplish</h4>
+        <ul>
+            <li>Deploy your app to Firebase Hosting (Google Cloud)</li>
+            <li>Connect your custom domain: TheSovereignStandard.com</li>
+            <li>Get automatic SSL certificate (HTTPS)</li>
+            <li>Fix Google OAuth 403 errors</li>
+            <li>Configure Supabase authentication</li>
+        </ul>
+        <p><strong>Total time:</strong> ~40 minutes active work + 1-24 hours DNS wait</p>
+    </div>
+
+    <div class="warning">
+        <h4>⚠️ Before You Start - Prerequisites</h4>
+        <div class="checklist">
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>All 61 files copied from Figma Make (use EXPORT_HELPER.html)</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Config files created (package.json, vite.config.js, etc.)</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Node.js installed (v18 or higher)</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Google account ready</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Access to TheSovereignStandard.com domain registrar</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase" id="phase1">
+        <div class="phase-header">
+            <div class="phase-number">1</div>
+            <div>
+                <h2 class="phase-title">Build Your App Locally</h2>
+                <div class="time-estimate">⏱️ Time: 3 minutes</div>
+            </div>
+        </div>
+
+        <h3><span class="step-number">1</span>Open Terminal/Command Prompt</h3>
+        <p>Navigate to your project folder:</p>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'cd sovereign-platform')">📋 Copy</button>
+            <code>cd sovereign-platform</code>
+        </div>
+
+        <h3><span class="step-number">2</span>Install Dependencies</h3>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'npm install')">📋 Copy</button>
+            <code>npm install</code>
+        </div>
+        <p>⏳ This takes 2-3 minutes. Wait for it to complete.</p>
+
+        <h3><span class="step-number">3</span>Build for Production</h3>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'npm run build')">📋 Copy</button>
+            <code>npm run build</code>
+        </div>
+
+        <div class="success">
+            <h4>✅ Success Looks Like:</h4>
+            <pre style="margin: 0; color: #22c55e;">vite v5.x.x building for production...
+✓ 150 modules transformed.
+dist/index.html                2.31 kB
+dist/assets/index-xxxxx.js     245.67 kB
+✓ built in 3.45s</pre>
+        </div>
+
+        <div class="warning">
+            <h4>❌ If You See Errors:</h4>
+            <p>Common issues:</p>
+            <ul>
+                <li><strong>Missing files:</strong> Check you copied all 61 files</li>
+                <li><strong>Import errors:</strong> Verify folder structure matches exactly</li>
+                <li><strong>TypeScript errors:</strong> Make sure all .tsx files are valid</li>
+            </ul>
+            <p><strong>Don't proceed until build succeeds!</strong></p>
+        </div>
+
+        <div class="checklist">
+            <h4>Phase 1 Checklist:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(1)">
+                <div class="checkbox"></div>
+                <span>npm install completed successfully</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(1)">
+                <div class="checkbox"></div>
+                <span>npm run build completed without errors</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(1)">
+                <div class="checkbox"></div>
+                <span>dist/ folder created with files inside</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase" id="phase2">
+        <div class="phase-header">
+            <div class="phase-number">2</div>
+            <div>
+                <h2 class="phase-title">Setup Firebase (Google Cloud)</h2>
+                <div class="time-estimate">⏱️ Time: 5 minutes</div>
+            </div>
+        </div>
+
+        <h3><span class="step-number">1</span>Install Firebase CLI</h3>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'npm install -g firebase-tools')">📋 Copy</button>
+            <code>npm install -g firebase-tools</code>
+        </div>
+        <p>⏳ This takes 1-2 minutes.</p>
+
+        <h3><span class="step-number">2</span>Login to Google</h3>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'firebase login')">📋 Copy</button>
+            <code>firebase login</code>
+        </div>
+        <p>🌐 Your browser will open automatically. Sign in with your Google account and allow access.</p>
+
+        <div class="success">
+            <h4>✅ Success Message:</h4>
+            <p style="color: #22c55e;">✔  Success! Logged in as your@email.com</p>
+        </div>
+
+        <h3><span class="step-number">3</span>Initialize Firebase Project</h3>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'firebase init hosting')">📋 Copy</button>
+            <code>firebase init hosting</code>
+        </div>
+
+        <div class="info">
+            <h4>📝 Answer These Questions:</h4>
+            <table style="width: 100%; color: #fafaf9;">
+                <tr>
+                    <td style="padding: 10px;"><strong>Question:</strong> Please select an option</td>
+                    <td style="padding: 10px;"><strong>Answer:</strong> <code style="background: #000; padding: 4px 8px; border-radius: 4px;">Create a new project</code></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Question:</strong> Please specify a unique project id</td>
+                    <td style="padding: 10px;"><strong>Answer:</strong> <code style="background: #000; padding: 4px 8px; border-radius: 4px;">sovereign-standard</code> (or your choice)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Question:</strong> What do you want to use as your public directory?</td>
+                    <td style="padding: 10px;"><strong>Answer:</strong> <code style="background: #000; padding: 4px 8px; border-radius: 4px;">dist</code></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Question:</strong> Configure as a single-page app?</td>
+                    <td style="padding: 10px;"><strong>Answer:</strong> <code style="background: #000; padding: 4px 8px; border-radius: 4px;">Yes</code></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Question:</strong> Set up automatic builds with GitHub?</td>
+                    <td style="padding: 10px;"><strong>Answer:</strong> <code style="background: #000; padding: 4px 8px; border-radius: 4px;">No</code></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Question:</strong> File dist/index.html already exists. Overwrite?</td>
+                    <td style="padding: 10px;"><strong>Answer:</strong> <code style="background: #000; padding: 4px 8px; border-radius: 4px;">No</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="checklist">
+            <h4>Phase 2 Checklist:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(2)">
+                <div class="checkbox"></div>
+                <span>Firebase CLI installed</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(2)">
+                <div class="checkbox"></div>
+                <span>Logged into Google account</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(2)">
+                <div class="checkbox"></div>
+                <span>Firebase project initialized</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(2)">
+                <div class="checkbox"></div>
+                <span>firebase.json and .firebaserc files created</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase" id="phase3">
+        <div class="phase-header">
+            <div class="phase-number">3</div>
+            <div>
+                <h2 class="phase-title">Deploy to Firebase Hosting</h2>
+                <div class="time-estimate">⏱️ Time: 2 minutes</div>
+            </div>
+        </div>
+
+        <h3><span class="step-number">1</span>Deploy Your App</h3>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'firebase deploy --only hosting')">📋 Copy</button>
+            <code>firebase deploy --only hosting</code>
+        </div>
+
+        <p>⏳ Wait for deployment to complete (usually 30-60 seconds).</p>
+
+        <div class="success">
+            <h4>✅ Success! You'll See:</h4>
+            <pre style="margin: 0; color: #22c55e;">✔  Deploy complete!
+
+Project Console: https://console.firebase.google.com/project/sovereign-standard/overview
+Hosting URL: https://sovereign-standard.web.app</pre>
+        </div>
+
+        <h3><span class="step-number">2</span>Test Your Deployment</h3>
+        <p>Click on the <strong>Hosting URL</strong> from the output above. Your site should load!</p>
+
+        <div class="info">
+            <h4>🎉 Your app is now live on Google Cloud!</h4>
+            <p>It's accessible at a temporary Firebase URL. Next, we'll connect your custom domain.</p>
+        </div>
+
+        <div class="checklist">
+            <h4>Phase 3 Checklist:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(3)">
+                <div class="checkbox"></div>
+                <span>Deployment completed successfully</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(3)">
+                <div class="checkbox"></div>
+                <span>Got Hosting URL (e.g., sovereign-standard.web.app)</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(3)">
+                <div class="checkbox"></div>
+                <span>Tested the URL and site loads correctly</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase" id="phase4">
+        <div class="phase-header">
+            <div class="phase-number">4</div>
+            <div>
+                <h2 class="phase-title">Connect TheSovereignStandard.com</h2>
+                <div class="time-estimate">⏱️ Time: 10 minutes + DNS wait (1-24 hours)</div>
+            </div>
+        </div>
+
+        <h3><span class="step-number">1</span>Add Custom Domain in Firebase Console</h3>
+        <ol>
+            <li>Go to <a href="https://console.firebase.google.com" target="_blank">https://console.firebase.google.com</a></li>
+            <li>Select your project (e.g., "sovereign-standard")</li>
+            <li>Click <strong>Hosting</strong> in the left sidebar</li>
+            <li>Click <strong>Add custom domain</strong> button</li>
+            <li>Enter: <code>thesovereignstandard.com</code></li>
+            <li>Click <strong>Continue</strong></li>
+        </ol>
+
+        <div class="screenshot-placeholder">
+            📸 Firebase will show you DNS records to add
+        </div>
+
+        <h3><span class="step-number">2</span>DNS Records You'll Need</h3>
+        <p>Firebase will show you records like these:</p>
+
+        <table class="dns-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Name/Host</th>
+                    <th>Value/Points To</th>
+                    <th>TTL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>A</code></td>
+                    <td><code>@</code></td>
+                    <td><code>151.101.1.195</code></td>
+                    <td><code>3600</code></td>
+                </tr>
+                <tr>
+                    <td><code>A</code></td>
+                    <td><code>@</code></td>
+                    <td><code>151.101.65.195</code></td>
+                    <td><code>3600</code></td>
+                </tr>
+                <tr>
+                    <td><code>TXT</code></td>
+                    <td><code>@</code></td>
+                    <td><code>[Verification code from Firebase]</code></td>
+                    <td><code>3600</code></td>
+                </tr>
+                <tr>
+                    <td><code>CNAME</code></td>
+                    <td><code>www</code></td>
+                    <td><code>thesovereignstandard.com</code></td>
+                    <td><code>3600</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3><span class="step-number">3</span>Add DNS Records at Your Domain Registrar</h3>
+        
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 Click if your domain is at GoDaddy</strong>
+        </div>
+        <div class="collapsible-content">
+            <ol>
+                <li>Login to <a href="https://godaddy.com" target="_blank">GoDaddy.com</a></li>
+                <li>Go to <strong>My Products</strong> → <strong>Domains</strong></li>
+                <li>Click <strong>DNS</strong> next to TheSovereignStandard.com</li>
+                <li>Scroll to <strong>Records</strong> section</li>
+                <li>Click <strong>Add</strong> to add each record from the table above</li>
+                <li>For Type, select from dropdown (A, TXT, or CNAME)</li>
+                <li>For Name, enter <code>@</code> or <code>www</code> as shown</li>
+                <li>For Value, copy from Firebase exactly</li>
+                <li>Click <strong>Save</strong></li>
+            </ol>
+        </div>
+
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 Click if your domain is at Namecheap</strong>
+        </div>
+        <div class="collapsible-content">
+            <ol>
+                <li>Login to <a href="https://namecheap.com" target="_blank">Namecheap.com</a></li>
+                <li>Go to <strong>Domain List</strong></li>
+                <li>Click <strong>Manage</strong> next to TheSovereignStandard.com</li>
+                <li>Go to <strong>Advanced DNS</strong> tab</li>
+                <li>Click <strong>Add New Record</strong> for each record</li>
+                <li>Select Type from dropdown</li>
+                <li>For Host, enter <code>@</code> or <code>www</code></li>
+                <li>For Value, paste from Firebase</li>
+                <li>Click <strong>Save all changes</strong></li>
+            </ol>
+        </div>
+
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 Click if your domain is at Google Domains / Squarespace</strong>
+        </div>
+        <div class="collapsible-content">
+            <ol>
+                <li>Login to <a href="https://domains.google.com" target="_blank">domains.google.com</a> (or Squarespace)</li>
+                <li>Select TheSovereignStandard.com</li>
+                <li>Click <strong>DNS</strong> in the left menu</li>
+                <li>Scroll to <strong>Custom records</strong></li>
+                <li>Click <strong>Create new record</strong></li>
+                <li>Add each record from the table above</li>
+                <li>Click <strong>Save</strong></li>
+            </ol>
+        </div>
+
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 Click if your domain is at Cloudflare</strong>
+        </div>
+        <div class="collapsible-content">
+            <ol>
+                <li>Login to <a href="https://dash.cloudflare.com" target="_blank">Cloudflare Dashboard</a></li>
+                <li>Select TheSovereignStandard.com</li>
+                <li>Click <strong>DNS</strong> in the top menu</li>
+                <li>Click <strong>Add record</strong></li>
+                <li>Select Type (A, TXT, or CNAME)</li>
+                <li>For Name, enter <code>@</code> or <code>www</code></li>
+                <li>For Content/Target, paste from Firebase</li>
+                <li><strong>IMPORTANT:</strong> Toggle "Proxy status" to <strong>DNS only</strong> (grey cloud)</li>
+                <li>Click <strong>Save</strong></li>
+            </ol>
+        </div>
+
+        <h3><span class="step-number">4</span>Verify Domain in Firebase</h3>
+        <p>Back in Firebase Console:</p>
+        <ol>
+            <li>After adding DNS records, click <strong>Verify</strong></li>
+            <li>If it fails, wait 10-15 minutes and try again</li>
+            <li>DNS can take time to propagate</li>
+        </ol>
+
+        <div class="info">
+            <h4>🔍 Check DNS Propagation</h4>
+            <p>Use this tool to check if your DNS records are live:</p>
+            <p><a href="https://dnschecker.org/#A/thesovereignstandard.com" target="_blank">https://dnschecker.org/#A/thesovereignstandard.com</a></p>
+        </div>
+
+        <h3><span class="step-number">5</span>Wait for SSL Certificate</h3>
+        <p>After verification succeeds:</p>
+        <ul>
+            <li>Firebase automatically provisions an SSL certificate</li>
+            <li>This takes <strong>10 minutes to 24 hours</strong> (usually ~1 hour)</li>
+            <li>You'll get an email when it's ready</li>
+            <li>Status will show <strong>"Connected"</strong> in Firebase Console</li>
+        </ul>
+
+        <div class="success">
+            <h4>✅ When Complete:</h4>
+            <p>Your site will be live at:</p>
+            <ul>
+                <li><strong>https://thesovereignstandard.com</strong></li>
+                <li><strong>https://www.thesovereignstandard.com</strong></li>
+            </ul>
+            <p>With a green padlock (SSL certificate) 🔒</p>
+        </div>
+
+        <div class="checklist">
+            <h4>Phase 4 Checklist:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(4)">
+                <div class="checkbox"></div>
+                <span>Added custom domain in Firebase Console</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(4)">
+                <div class="checkbox"></div>
+                <span>Added all DNS records at domain registrar</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(4)">
+                <div class="checkbox"></div>
+                <span>Domain verified in Firebase</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(4)">
+                <div class="checkbox"></div>
+                <span>SSL certificate provisioned (wait for email)</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(4)">
+                <div class="checkbox"></div>
+                <span>TheSovereignStandard.com loads with HTTPS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase" id="phase5">
+        <div class="phase-header">
+            <div class="phase-number">5</div>
+            <div>
+                <h2 class="phase-title">Configure Supabase</h2>
+                <div class="time-estimate">⏱️ Time: 3 minutes</div>
+            </div>
+        </div>
+
+        <div class="credential-box">
+            <h4>🔑 Your Supabase Project Info</h4>
+            <p><strong>Project ID:</strong></p>
+            <code>scmkektkoqjaumjrcghh</code>
+            <p><strong>Project URL:</strong></p>
+            <code>https://scmkektkoqjaumjrcghh.supabase.co</code>
+            <p><strong>Dashboard:</strong></p>
+            <code>https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh</code>
+        </div>
+
+        <h3><span class="step-number">1</span>Update Site URL</h3>
+        <ol>
+            <li>Go to <a href="https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh" target="_blank">Supabase Dashboard</a></li>
+            <li>Click <strong>Authentication</strong> in left sidebar</li>
+            <li>Click <strong>URL Configuration</strong></li>
+            <li>Set <strong>Site URL</strong> to:</li>
+        </ol>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'https://thesovereignstandard.com')">📋 Copy</button>
+            <code>https://thesovereignstandard.com</code>
+        </div>
+
+        <h3><span class="step-number">2</span>Add Redirect URLs</h3>
+        <p>In the same <strong>URL Configuration</strong> section, under <strong>Redirect URLs</strong>, add these (one per line):</p>
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, `https://thesovereignstandard.com\nhttps://thesovereignstandard.com/**\nhttps://www.thesovereignstandard.com\nhttps://www.thesovereignstandard.com/**\nhttp://localhost:5173/**`)">📋 Copy All</button>
+            <code>https://thesovereignstandard.com<br>
+https://thesovereignstandard.com/**<br>
+https://www.thesovereignstandard.com<br>
+https://www.thesovereignstandard.com/**<br>
+http://localhost:5173/**</code>
+        </div>
+
+        <h3><span class="step-number">3</span>Save Changes</h3>
+        <p>Click the <strong>Save</strong> button at the bottom of the page.</p>
+
+        <div class="checklist">
+            <h4>Phase 5 Checklist:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(5)">
+                <div class="checkbox"></div>
+                <span>Site URL updated to thesovereignstandard.com</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(5)">
+                <div class="checkbox"></div>
+                <span>All redirect URLs added</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(5)">
+                <div class="checkbox"></div>
+                <span>Changes saved</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="phase" id="phase6">
+        <div class="phase-header">
+            <div class="phase-number">6</div>
+            <div>
+                <h2 class="phase-title">Fix Google OAuth (No More 403 Errors!)</h2>
+                <div class="time-estimate">⏱️ Time: 5 minutes</div>
+            </div>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ Critical Information Needed</h4>
+            <p>You'll need your Supabase project reference ID:</p>
+            <code style="background: #000; padding: 8px 12px; border-radius: 4px; color: #22c55e; display: block;">scmkektkoqjaumjrcghh</code>
+            <p>This is used in the OAuth redirect URI!</p>
+        </div>
+
+        <h3><span class="step-number">1</span>Go to Google Cloud Console</h3>
+        <ol>
+            <li>Go to <a href="https://console.cloud.google.com" target="_blank">https://console.cloud.google.com</a></li>
+            <li>Sign in with your Google account</li>
+            <li>Select your project (or create one if needed)</li>
+        </ol>
+
+        <h3><span class="step-number">2</span>Navigate to OAuth Credentials</h3>
+        <ol>
+            <li>Click the <strong>☰ menu</strong> (top left)</li>
+            <li>Go to <strong>APIs & Services</strong> → <strong>Credentials</strong></li>
+            <li>Find your <strong>OAuth 2.0 Client ID</strong> in the list</li>
+            <li>If you don't have one, click <strong>+ CREATE CREDENTIALS</strong> → <strong>OAuth 2.0 Client ID</strong></li>
+        </ol>
+
+        <h3><span class="step-number">3</span>Add Authorized Redirect URIs</h3>
+        <p>Click the <strong>✏️ edit icon</strong> next to your OAuth client.</p>
+        <p>Under <strong>Authorized redirect URIs</strong>, click <strong>+ ADD URI</strong> and add these <strong>4 URIs</strong>:</p>
+
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'https://scmkektkoqjaumjrcghh.supabase.co/auth/v1/callback')">📋 Copy</button>
+            <code>https://scmkektkoqjaumjrcghh.supabase.co/auth/v1/callback</code>
+        </div>
+
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'https://thesovereignstandard.com/auth/callback')">📋 Copy</button>
+            <code>https://thesovereignstandard.com/auth/callback</code>
+        </div>
+
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'https://www.thesovereignstandard.com/auth/callback')">📋 Copy</button>
+            <code>https://www.thesovereignstandard.com/auth/callback</code>
+        </div>
+
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, 'http://localhost:5173/auth/callback')">📋 Copy</button>
+            <code>http://localhost:5173/auth/callback</code>
+        </div>
+
+        <p>Click <strong>Save</strong>.</p>
+
+        <h3><span class="step-number">4</span>Copy Your OAuth Credentials</h3>
+        <p>From the same page, copy these:</p>
+        <ul>
+            <li><strong>Client ID</strong> (looks like: <code>xxxxxx.apps.googleusercontent.com</code>)</li>
+            <li><strong>Client Secret</strong> (looks like: <code>GOCSPX-xxxxx</code>)</li>
+        </ul>
+
+        <h3><span class="step-number">5</span>Add Credentials to Supabase</h3>
+        <ol>
+            <li>Go back to <a href="https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh" target="_blank">Supabase Dashboard</a></li>
+            <li>Click <strong>Authentication</strong> → <strong>Providers</strong></li>
+            <li>Find <strong>Google</strong> in the list and click it</li>
+            <li>Toggle <strong>Enable Sign in with Google</strong> to <strong>ON</strong></li>
+            <li>Paste your <strong>Client ID</strong></li>
+            <li>Paste your <strong>Client Secret</strong></li>
+            <li>Click <strong>Save</strong></li>
+        </ol>
+
+        <div class="success">
+            <h4>✅ Google OAuth is Now Configured!</h4>
+            <p>The 403 error should be gone. Wait 5 minutes after saving, then test!</p>
+        </div>
+
+        <div class="checklist">
+            <h4>Phase 6 Checklist:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(6)">
+                <div class="checkbox"></div>
+                <span>OAuth Client created/found in Google Cloud Console</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(6)">
+                <div class="checkbox"></div>
+                <span>All 4 redirect URIs added to Google OAuth</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(6)">
+                <div class="checkbox"></div>
+                <span>Client ID and Secret copied</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(6)">
+                <div class="checkbox"></div>
+                <span>Google provider enabled in Supabase</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(6)">
+                <div class="checkbox"></div>
+                <span>Credentials added to Supabase</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 7 -->
+    <div class="phase" id="phase7">
+        <div class="phase-header">
+            <div class="phase-number">7</div>
+            <div>
+                <h2 class="phase-title">Test Everything!</h2>
+                <div class="time-estimate">⏱️ Time: 5 minutes</div>
+            </div>
+        </div>
+
+        <h3><span class="step-number">1</span>Wait for DNS</h3>
+        <p>If you just configured DNS, you may need to wait:</p>
+        <ul>
+            <li><strong>Fastest:</strong> 10-30 minutes</li>
+            <li><strong>Typical:</strong> 1-4 hours</li>
+            <li><strong>Maximum:</strong> 24-48 hours</li>
+        </ul>
+        <p>Check status: <a href="https://dnschecker.org/#A/thesovereignstandard.com" target="_blank">DNS Checker</a></p>
+
+        <h3><span class="step-number">2</span>Test Your Live Site</h3>
+        
+        <div class="checklist">
+            <h4>Domain & SSL Tests:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Visit https://thesovereignstandard.com - site loads</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Visit https://www.thesovereignstandard.com - redirects to main domain</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Green padlock appears in browser (SSL active)</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>No certificate warnings</span>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h4>Authentication Tests:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Email/password sign up works</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Email/password login works</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>"Terms of Sovereign Service" checkbox is required</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Google OAuth button appears</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Google OAuth login works (NO 403 error!)</span>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h4>Admin Features (login as harriscj@everdiligentconsulting.com):</h4>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Can access admin dashboard</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Can see admin controls</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Intel Feed moderation works</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Manifesto signature management works</span>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h4>Public Features:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Manifesto signatures display correctly</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Intel Feed shows approved posts</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>All page sections render correctly</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"></div>
+                <span>Responsive design works on mobile</span>
+            </div>
+        </div>
+
+        <div class="success">
+            <h4>🎉 SUCCESS! Your Platform is Live!</h4>
+            <p>Congratulations! The Sovereign Standard is now deployed at:</p>
+            <h2 style="color: #f59e0b; margin: 20px 0;">https://TheSovereignStandard.com</h2>
+            <p>With full authentication, admin dashboard, and all sovereign features operational!</p>
+        </div>
+
+        <div class="checklist">
+            <h4>Phase 7 Checklist:</h4>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(7)">
+                <div class="checkbox"></div>
+                <span>DNS propagated (site accessible)</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(7)">
+                <div class="checkbox"></div>
+                <span>All domain & SSL tests passed</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(7)">
+                <div class="checkbox"></div>
+                <span>All authentication tests passed</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(7)">
+                <div class="checkbox"></div>
+                <span>Admin features tested and working</span>
+            </div>
+            <div class="checklist-item" onclick="toggleCheck(this); updatePhase(7)">
+                <div class="checkbox"></div>
+                <span>Public features tested and working</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BONUS SECTION -->
+    <div class="phase">
+        <div class="phase-header">
+            <div class="phase-number">💡</div>
+            <div>
+                <h2 class="phase-title">Future Updates & Maintenance</h2>
+            </div>
+        </div>
+
+        <h3>🔄 How to Deploy Updates</h3>
+        <p>Whenever you make changes to your code:</p>
+
+        <div class="command-box">
+            <button class="copy-code-btn" onclick="copyCode(this, `# Make your code changes\n\n# Rebuild\nnpm run build\n\n# Deploy\nfirebase deploy --only hosting`)">📋 Copy</button>
+            <code># Make your code changes<br><br>
+# Rebuild<br>
+npm run build<br><br>
+# Deploy<br>
+firebase deploy --only hosting</code>
+        </div>
+
+        <p>⚡ Your changes will be live in ~30 seconds!</p>
+
+        <h3>🆘 Troubleshooting Common Issues</h3>
+
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 Site not updating after deployment</strong>
+        </div>
+        <div class="collapsible-content">
+            <ul>
+                <li>Clear browser cache (Ctrl+Shift+R or Cmd+Shift+R)</li>
+                <li>Try incognito/private browsing mode</li>
+                <li>Check Firebase Console for deployment status</li>
+                <li>Verify you ran <code>npm run build</code> before deploying</li>
+            </ul>
+        </div>
+
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 Google OAuth still showing 403</strong>
+        </div>
+        <div class="collapsible-content">
+            <ul>
+                <li>Wait 5-10 minutes after saving changes</li>
+                <li>Verify redirect URIs match exactly (check for typos)</li>
+                <li>Make sure you used correct Supabase project ID</li>
+                <li>Try in incognito mode (clears OAuth cache)</li>
+                <li>Check Google Cloud Console for any warning messages</li>
+            </ul>
+        </div>
+
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 Supabase connection errors</strong>
+        </div>
+        <div class="collapsible-content">
+            <ul>
+                <li>Verify <code>utils/supabase/info.tsx</code> has correct credentials</li>
+                <li>Check Supabase project status (supabase.com/dashboard)</li>
+                <li>Ensure redirect URLs are saved in Supabase settings</li>
+                <li>Check browser console for specific error messages</li>
+            </ul>
+        </div>
+
+        <div class="collapsible" onclick="toggleCollapsible(this)">
+            <strong>🔽 DNS still not working after 24 hours</strong>
+        </div>
+        <div class="collapsible-content">
+            <ul>
+                <li>Double-check DNS records at your registrar</li>
+                <li>Make sure there are no conflicting records</li>
+                <li>Remove any old A records pointing to different IPs</li>
+                <li>Contact your domain registrar support</li>
+                <li>Try using Cloudflare DNS for faster propagation</li>
+            </ul>
+        </div>
+
+        <h3>📚 Helpful Resources</h3>
+        <ul>
+            <li><strong>Firebase Console:</strong> <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a></li>
+            <li><strong>Supabase Dashboard:</strong> <a href="https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh" target="_blank">Your Project</a></li>
+            <li><strong>Google Cloud Console:</strong> <a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a></li>
+            <li><strong>DNS Checker:</strong> <a href="https://dnschecker.org" target="_blank">dnschecker.org</a></li>
+            <li><strong>Firebase Docs:</strong> <a href="https://firebase.google.com/docs/hosting" target="_blank">Firebase Hosting Guide</a></li>
+            <li><strong>Supabase Docs:</strong> <a href="https://supabase.com/docs" target="_blank">Supabase Documentation</a></li>
+        </ul>
+    </div>
+
+    <div class="success" style="margin: 40px 0; padding: 40px; text-align: center;">
+        <h2 style="color: #22c55e; font-size: 2.5em; margin: 0 0 20px 0;">🎉 Congratulations!</h2>
+        <p style="font-size: 1.3em; margin: 20px 0;">You've successfully deployed The Sovereign Standard to Google Cloud!</p>
+        <h3 style="color: #f59e0b; font-size: 2em; margin: 20px 0;">https://TheSovereignStandard.com</h3>
+        <p style="font-size: 1.1em; color: #a8a29e;">Your sovereign platform is now live with full authentication, SSL, and all features operational!</p>
+        <p style="font-size: 1.5em; margin: 30px 0;">🦅 You are now sovereign! 🦅</p>
+    </div>
+
+    <script>
+        // Check/uncheck functionality
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('.checkbox');
+            checkbox.classList.toggle('checked');
+            element.classList.toggle('checked');
+            
+            // Save state
+            saveProgress();
+        }
+
+        // Copy code functionality
+        function copyCode(button, code) {
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = '✅ Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = '📋 Copy';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Collapsible sections
+        function toggleCollapsible(element) {
+            const content = element.nextElementSibling;
+            content.classList.toggle('active');
+            
+            if (content.classList.contains('active')) {
+                element.innerHTML = element.innerHTML.replace('🔽', '🔼');
+            } else {
+                element.innerHTML = element.innerHTML.replace('🔼', '🔽');
+            }
+        }
+
+        // Update phase progress
+        function updatePhase(phaseNumber) {
+            setTimeout(() => {
+                const phase = document.getElementById(`phase${phaseNumber}`);
+                const checkboxes = phase.querySelectorAll('.checkbox');
+                const checkedBoxes = phase.querySelectorAll('.checkbox.checked');
+                
+                if (checkboxes.length === checkedBoxes.length && checkboxes.length > 0) {
+                    // Phase complete!
+                    updateOverallProgress();
+                }
+            }, 100);
+        }
+
+        // Update overall progress
+        function updateOverallProgress() {
+            let completedPhases = 0;
+            
+            for (let i = 1; i <= 7; i++) {
+                const phase = document.getElementById(`phase${i}`);
+                if (!phase) continue;
+                
+                const checkboxes = phase.querySelectorAll('.checkbox');
+                const checkedBoxes = phase.querySelectorAll('.checkbox.checked');
+                
+                if (checkboxes.length === checkedBoxes.length && checkboxes.length > 0) {
+                    completedPhases++;
+                }
+            }
+            
+            const percentage = Math.round((completedPhases / 7) * 100);
+            document.getElementById('overallProgress').style.width = percentage + '%';
+            document.getElementById('overallProgress').textContent = percentage + '%';
+            document.getElementById('phaseCount').textContent = completedPhases;
+            
+            // Update time estimate
+            const timeLeft = (7 - completedPhases) * 5; // Rough estimate
+            document.getElementById('timeLeft').textContent = timeLeft > 0 ? `~${timeLeft} min` : 'Done! 🎉';
+            
+            if (completedPhases === 7) {
+                alert('🎉 CONGRATULATIONS! 🎉\n\nYou\'ve successfully deployed The Sovereign Standard to TheSovereignStandard.com!\n\nAll phases complete. Your platform is live!');
+            }
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const allCheckboxes = document.querySelectorAll('.checklist-item');
+            const progress = {};
+            
+            allCheckboxes.forEach((item, index) => {
+                progress[index] = item.classList.contains('checked');
+            });
+            
+            localStorage.setItem('deploymentProgress', JSON.stringify(progress));
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('deploymentProgress');
+            if (!saved) return;
+            
+            const progress = JSON.parse(saved);
+            const allCheckboxes = document.querySelectorAll('.checklist-item');
+            
+            allCheckboxes.forEach((item, index) => {
+                if (progress[index]) {
+                    const checkbox = item.querySelector('.checkbox');
+                    checkbox.classList.add('checked');
+                    item.classList.add('checked');
+                }
+            });
+            
+            updateOverallProgress();
+        }
+
+        // Reset progress
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                localStorage.removeItem('deploymentProgress');
+                location.reload();
+            }
+        }
+
+        // Load progress on page load
+        window.addEventListener('load', loadProgress);
+    </script>
+
+    <div style="text-align: center; margin: 40px 0; padding: 20px; background: #1c1917; border-radius: 8px;">
+        <button class="btn-primary" onclick="window.print()">🖨️ Print This Guide</button>
+        <button class="btn-primary" onclick="resetProgress()" style="background: #dc2626;">🔄 Reset Progress</button>
+    </div>
+
+</body>
+</html>

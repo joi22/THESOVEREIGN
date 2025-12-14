@@ -1,0 +1,259 @@
+================================================================================
+                    SOVEREIGN STANDARD - DEPLOYMENT SUMMARY
+================================================================================
+
+CURRENT STATUS: Code Ready ✅ | Server Offline ⚠️ | Deployment Needed 🚀
+
+--------------------------------------------------------------------------------
+                              QUICK DEPLOY
+--------------------------------------------------------------------------------
+
+FASTEST METHOD (Automated Script):
+  
+  Mac/Linux:
+    chmod +x deploy.sh && ./deploy.sh
+  
+  Windows:
+    deploy.bat
+
+MANUAL CLI (3 Commands):
+
+  1. npm install -g supabase
+  2. supabase login
+  3. supabase functions deploy make-server-4240c378 --project-ref scmkektkoqjaumjrcghh
+
+DASHBOARD (No CLI):
+
+  1. Go to: https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh/functions
+  2. Copy code from: /supabase/functions/make-server-4240c378/index.tsx
+  3. Click Deploy
+
+--------------------------------------------------------------------------------
+                           VERIFY DEPLOYMENT
+--------------------------------------------------------------------------------
+
+Test Health Endpoint:
+  curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/health
+
+Expected Response:
+  {"status":"ok"}
+
+Run Test Script:
+  Mac/Linux: chmod +x test-endpoints.sh && ./test-endpoints.sh
+  Windows:   test-endpoints.bat
+
+--------------------------------------------------------------------------------
+                         WHAT GETS FIXED
+--------------------------------------------------------------------------------
+
+BEFORE DEPLOYMENT ❌                   AFTER DEPLOYMENT ✅
+─────────────────────────────────────────────────────────────────────────────
+Failed to fetch errors              → All API calls work
+HTTP 405 errors                     → Correct HTTP responses  
+Server offline message              → Server responds "ok"
+Login doesn't work                  → Full authentication works
+Google OAuth broken                 → Google OAuth with sovray.com domain
+Manifesto page errors               → Signatures load and save
+Console full of errors              → Clean console, no errors
+
+--------------------------------------------------------------------------------
+                        YOUR APPLICATION FEATURES
+--------------------------------------------------------------------------------
+
+✅ Authentication
+   • Email/password signup and login
+   • Custom Google OAuth (sovray.com domain, not Supabase!)
+   • Mandatory Terms of Service checkbox
+   • Admin role: harriscj@everdiligentconsulting.com
+
+✅ Manifesto System
+   • Public signature viewing
+   • Anonymous signing with validation
+   • Bot protection (honeypot + rate limiting)
+   • Admin moderation and deletion
+
+✅ Intel Feed
+   • Public viewing of approved posts
+   • Authenticated post creation
+   • Admin moderation queue
+   • 15-minute rate limit between posts
+
+✅ Archives System
+   • Secure file storage (Supabase)
+   • Upload/download with signed URLs
+   • Admin-only access
+
+✅ Briefings System
+   • Video briefings with embed support
+   • Admin creation/deletion
+   • Public viewing
+
+--------------------------------------------------------------------------------
+                       DOCUMENTATION FILES
+--------------------------------------------------------------------------------
+
+QUICK START:
+  START_HERE.md              - Overview and quick instructions
+  QUICK_DEPLOY.md            - Fastest deployment commands
+  README_DEPLOYMENT.md       - Complete deployment overview
+
+DETAILED GUIDES:
+  DEPLOYMENT_GUIDE.md        - Step-by-step deployment instructions
+  DEPLOYMENT_CHECKLIST.md    - Interactive checklist
+  TROUBLESHOOTING.md         - Solutions for common errors
+
+SCRIPTS:
+  deploy.sh / deploy.bat     - Automated deployment
+  test-endpoints.sh / .bat   - Endpoint verification
+
+--------------------------------------------------------------------------------
+                         PROJECT DETAILS
+--------------------------------------------------------------------------------
+
+Infrastructure:
+  Frontend:       React app on Google Cloud VM
+  VM Name:        sovray-production
+  IP Address:     35.188.226.45
+  Domain:         sovray.com
+  Backend:        Supabase (scmkektkoqjaumjrcghh.supabase.co)
+  Edge Function:  make-server-4240c378
+  Database:       Postgres with kv_store_4240c378 table
+  Storage:        Supabase Storage for archives
+
+Environment Variables (Already Set):
+  ✅ SUPABASE_URL
+  ✅ SUPABASE_ANON_KEY
+  ✅ SUPABASE_SERVICE_ROLE_KEY
+  ✅ GOOGLE_CLIENT_ID
+  ✅ GOOGLE_CLIENT_SECRET
+
+API Base URL:
+  https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378
+
+--------------------------------------------------------------------------------
+                         IMPORTANT ENDPOINTS
+--------------------------------------------------------------------------------
+
+PUBLIC ROUTES:
+  GET  /make-server-4240c378/health                  - Health check
+  GET  /make-server-4240c378/auth/google/config      - Google OAuth config
+  POST /make-server-4240c378/auth/google             - Google OAuth callback
+  POST /make-server-4240c378/signup                  - Email/password signup
+  GET  /make-server-4240c378/manifesto               - Get signatures
+  POST /make-server-4240c378/manifesto               - Sign manifesto
+  GET  /make-server-4240c378/intel                   - Get intel feed
+  GET  /make-server-4240c378/briefings               - Get briefings
+  GET  /make-server-4240c378/archives                - List archives
+
+PROTECTED ROUTES (Require Auth):
+  POST   /make-server-4240c378/intel                 - Create intel post
+  PUT    /make-server-4240c378/intel/:id/status      - Moderate intel (admin)
+  DELETE /make-server-4240c378/manifesto/:id         - Delete signature (admin)
+  POST   /make-server-4240c378/archives               - Upload archive (admin)
+  DELETE /make-server-4240c378/archives/:name        - Delete archive (admin)
+  POST   /make-server-4240c378/briefings             - Create briefing (admin)
+  DELETE /make-server-4240c378/briefings/:id         - Delete briefing (admin)
+
+--------------------------------------------------------------------------------
+                        COMMON ERRORS & SOLUTIONS
+--------------------------------------------------------------------------------
+
+ERROR: "Failed to fetch"
+  CAUSE:  Edge Function not deployed
+  FIX:    Deploy the function using one of the methods above
+
+ERROR: "HTTP error! status: 405"
+  CAUSE:  Function endpoint doesn't exist (not deployed)
+  FIX:    Deploy the function
+
+ERROR: "Server offline"
+  CAUSE:  Health check fails because function isn't running
+  FIX:    Deploy the function
+
+ERROR: "Supabase CLI not found"
+  CAUSE:  CLI not installed
+  FIX:    npm install -g supabase
+
+ERROR: "Not logged in"
+  CAUSE:  Not authenticated with Supabase
+  FIX:    supabase login
+
+ERROR: "404 Not Found" after deployment
+  CAUSE:  Function still deploying or name mismatch
+  FIX:    Wait 30 seconds, verify function name is make-server-4240c378
+
+--------------------------------------------------------------------------------
+                         VERIFICATION CHECKLIST
+--------------------------------------------------------------------------------
+
+After deployment, verify:
+
+  [ ] Health endpoint returns {"status":"ok"}
+  [ ] Google config endpoint returns clientId
+  [ ] Manifesto endpoint returns data (empty array is OK)
+  [ ] No errors in Supabase function logs
+  [ ] No CORS errors in browser console
+  [ ] Login modal opens and displays
+  [ ] Terms checkbox is present and enforced
+  [ ] Google sign-in shows sovray.com (not Supabase domain)
+  [ ] Email/password signup creates users
+  [ ] Manifesto signatures can be added
+  [ ] Intel feed displays posts
+  [ ] Admin can moderate content
+
+--------------------------------------------------------------------------------
+                         DEPLOYMENT TIMELINE
+--------------------------------------------------------------------------------
+
+  Step                              Time Required
+  ────────────────────────────────────────────────
+  Read documentation                2-3 minutes
+  Run deployment script             2-5 minutes
+  Verify endpoints                  1-2 minutes
+  Test in browser                   2-3 minutes
+  ────────────────────────────────────────────────
+  TOTAL                             ~10 minutes
+
+--------------------------------------------------------------------------------
+                         SUPPORT RESOURCES
+--------------------------------------------------------------------------------
+
+Supabase Dashboard:
+  https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh
+
+Edge Functions:
+  https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh/functions
+
+View Logs:
+  supabase functions logs make-server-4240c378 --follow
+
+Supabase Docs:
+  https://supabase.com/docs/guides/functions
+
+Your Application:
+  https://sovray.com
+
+--------------------------------------------------------------------------------
+                              NEXT STEPS
+--------------------------------------------------------------------------------
+
+1. Choose a deployment method (automated script recommended)
+2. Deploy the Edge Function
+3. Verify health endpoint responds
+4. Run test script to verify all endpoints
+5. Open https://sovray.com and test authentication
+6. Monitor logs for any issues
+7. Celebrate your sovereign platform launch! 🎉
+
+--------------------------------------------------------------------------------
+
+RECOMMENDED ACTION: Run deployment script now!
+
+  Mac/Linux:  chmod +x deploy.sh && ./deploy.sh
+  Windows:    deploy.bat
+
+For detailed instructions, see: START_HERE.md
+
+================================================================================
+                   READY TO DEPLOY YOUR SOVEREIGN PLATFORM? 👑
+================================================================================

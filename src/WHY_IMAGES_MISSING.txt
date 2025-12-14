@@ -1,0 +1,204 @@
+================================================================================
+  WHY YOUR PICTURES AREN'T SHOWING UP IN DOWNLOADS OR GITHUB
+================================================================================
+
+THE PROBLEM IN SIMPLE TERMS:
+----------------------------
+
+When you created your app in Figma Make, you imported images. Figma Make 
+stored these images on their servers and created special "virtual" links 
+in your code:
+
+    import logoImage from "figma:asset/6559e7c5...png";
+
+This works PERFECTLY inside Figma Make because their system knows how to 
+serve these virtual "figma:asset" files.
+
+But when you click "Download" or "Export":
+  ❌ The code gets exported (with the virtual links)
+  ❌ The actual PNG files DO NOT get included
+  ❌ You end up with broken image references
+
+Think of it like this:
+
+    ┌─────────────────────────────────────────────────────────┐
+    │  INSIDE FIGMA MAKE                                      │
+    ├─────────────────────────────────────────────────────────┤
+    │  Your Code:  import img from "figma:asset/abc.png"     │
+    │  Figma:      [Serves abc.png from their cloud] ✓       │
+    │  Result:     Image displays perfectly ✓                 │
+    └─────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────┐
+    │  AFTER DOWNLOADING / ON GITHUB                          │
+    ├─────────────────────────────────────────────────────────┤
+    │  Your Code:  import img from "figma:asset/abc.png"     │
+    │  Computer:   "What is figma:asset? File not found!" ✗  │
+    │  Result:     Broken image / white square ✗              │
+    └─────────────────────────────────────────────────────────┘
+
+
+THE TECHNICAL REASON:
+--------------------
+
+"figma:asset" is what's called a "virtual module scheme" - it's not a real
+file path. It's a special protocol that only Figma Make's internal build
+system understands.
+
+When Vite (your build tool) tries to process "figma:asset/abc.png" outside
+of Figma Make, it has no idea what to do with it because:
+  1. There's no actual file at that path
+  2. "figma:asset" isn't a recognized protocol
+  3. The PNG files were never exported from Figma
+
+
+WHAT I DID TO FIX IT:
+---------------------
+
+✅ STEP 1: Changed ALL image imports from:
+    OLD: import img from "figma:asset/abc.png"
+    NEW: import img from "../src/assets/abc.png"
+
+   Files updated:
+   - /App.tsx
+   - /components/Navbar.tsx  
+   - /components/Hero.tsx
+   - /components/Features.tsx
+
+✅ STEP 2: Created /src/assets/ folder
+   This is where your real PNG files need to go
+
+✅ STEP 3: Created setup scripts
+   - setup-images.sh (Mac/Linux)
+   - setup-images.bat (Windows)
+   
+   These scripts can download high-quality placeholder images from
+   Unsplash so you can get your site working immediately
+
+✅ STEP 4: Updated Vite config
+   Already had an alias:
+   'figma:asset' → './src/assets'
+   
+   This redirects the old virtual imports to the real folder
+
+
+WHAT YOU NEED TO DO:
+-------------------
+
+You have 3 options:
+
+OPTION 1: Use the Setup Script (FASTEST)
+   
+   Mac/Linux:
+   $ chmod +x setup-images.sh
+   $ ./setup-images.sh
+   
+   Windows:
+   > setup-images.bat
+   
+   Choose "1" to download beautiful Unsplash placeholders
+
+
+OPTION 2: Export from Figma (BEST QUALITY)
+   
+   If you still have the original Figma project:
+   1. Open Figma Make
+   2. Find your 4 images in the assets panel
+   3. Export each as PNG @ 2x
+   4. Save to src/assets/ with exact filenames:
+      - 6559e7c59a1f22e1d408c8064b2f30252176d549.png
+      - 6bed8ac74077ce7f3dfe4c1582e41eaf5dab7c3a.png  
+      - c075fd2b4f6b33919b2a5c55cc2af4c367c461b3.png
+      - ff4669d30ae964c8788be401fc655feeb88f0093.png
+
+
+OPTION 3: Use Your Own Images
+   
+   Replace with any images you want:
+   - Logo: 512x512px recommended
+   - Hero/Banner: 1920x1080px recommended
+   - Chess: 1920x1080px recommended
+   - Champion: 1080x1080px recommended
+   
+   Just keep the same filenames!
+
+
+VERIFICATION:
+------------
+
+After adding images:
+
+$ ls -la src/assets/*.png
+
+Should show:
+  6559e7c59a1f22e1d408c8064b2f30252176d549.png
+  6bed8ac74077ce7f3dfe4c1582e41eaf5dab7c3a.png
+  c075fd2b4f6b33919b2a5c55cc2af4c367c461b3.png
+  ff4669d30ae964c8788be401fc655feeb88f0093.png
+
+Then build:
+
+$ npm run build
+$ ls -la build/assets/*.png
+
+Images should be there! (Vite adds hashes to filenames during build)
+
+
+WHY THIS ISN'T OBVIOUS:
+-----------------------
+
+Figma Make hides this complexity from you:
+  ✓ Images work perfectly in their preview
+  ✓ Everything looks great during development
+  ✓ No errors or warnings
+
+So it SEEMS like the images are part of your project. But behind the 
+scenes, they're being served from Figma's cloud, not from your files.
+
+The export process doesn't convert these virtual "figma:asset" references
+into real files - it just copies the code as-is, leaving you with broken
+links.
+
+This is a known limitation of how Figma Make handles assets.
+
+
+THE BOTTOM LINE:
+---------------
+
+Your images ARE in Figma Make.
+Your images ARE NOT in the downloaded code.
+Your images ARE NOT in your GitHub repository.
+
+To fix it:
+  1. Run setup-images.sh (or .bat)
+  2. Choose option 1 for quick placeholders
+  3. Build and deploy
+  4. Replace with real images later if needed
+
+That's it!
+
+
+QUICK START:
+-----------
+
+$ ./setup-images.sh        # Download placeholders
+$ ls -la src/assets/*.png  # Verify 4 files
+$ npm run build            # Build project
+$ git add .                # Add to Git
+$ git commit -m "Add images"
+$ git push                 # Now GitHub has them too!
+
+
+HELP:
+-----
+
+Detailed guides:
+  - /ANSWER_TO_YOUR_QUESTION.md      - Explains this issue in depth
+  - /IMAGES_CRITICAL_README.md       - Troubleshooting image problems
+  - /START_HERE_COMPLETE.md          - Full deployment walkthrough
+  - /src/assets/README_IMAGES.md     - Asset folder documentation
+
+
+================================================================================
+  TL;DR: Run ./setup-images.sh and choose option 1. Problem solved.
+================================================================================

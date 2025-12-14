@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload to GitHub - Step by Step</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0c0a09;
+            color: #fafaf9;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #f59e0b;
+            border-bottom: 3px solid #f59e0b;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #fbbf24;
+            margin-top: 40px;
+            border-left: 5px solid #f59e0b;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #fcd34d;
+            margin-top: 25px;
+        }
+        .step {
+            background: #1c1917;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .step-number {
+            background: #f59e0b;
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .step-title {
+            font-size: 1.5em;
+            color: #f59e0b;
+            margin: 0;
+        }
+        .command-box {
+            background: #000;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        .command-box code {
+            color: #22c55e;
+            font-size: 1.1em;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f59e0b;
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .copy-btn:hover {
+            background: #fbbf24;
+        }
+        .copy-btn.copied {
+            background: #22c55e;
+        }
+        .warning {
+            background: #422006;
+            border-left: 5px solid #ef4444;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning h4 {
+            color: #ef4444;
+            margin-top: 0;
+        }
+        .success {
+            background: #052e16;
+            border-left: 5px solid #22c55e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success h4 {
+            color: #22c55e;
+            margin-top: 0;
+        }
+        .info {
+            background: #1e3a8a;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info h4 {
+            color: #60a5fa;
+            margin-top: 0;
+        }
+        .checklist-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: #292524;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .checklist-item:hover {
+            background: #44403c;
+        }
+        .checklist-item.checked {
+            background: #052e16;
+            border-left: 4px solid #22c55e;
+        }
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #f59e0b;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .checkbox.checked {
+            background: #22c55e;
+            border-color: #22c55e;
+        }
+        .file-tree {
+            background: #000;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            color: #22c55e;
+        }
+        .btn-primary {
+            background: #f59e0b;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            margin: 10px 5px;
+        }
+        .btn-primary:hover {
+            background: #fbbf24;
+        }
+        ol, ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .time-badge {
+            background: #292524;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 0.9em;
+            color: #a8a29e;
+        }
+    </style>
+</head>
+<body>
+    <h1>📦 Upload The Sovereign Standard to GitHub</h1>
+    <p style="font-size: 1.2em; color: #a8a29e;">Version control and backup for your sovereign platform</p>
+
+    <div class="info">
+        <h4>✅ Why GitHub is Best Practice</h4>
+        <ul>
+            <li><strong>Version Control:</strong> Track every change you make</li>
+            <li><strong>Backup:</strong> Your code is safe in the cloud</li>
+            <li><strong>Collaboration:</strong> Easy to work with others</li>
+            <li><strong>Professional:</strong> Shows your work to employers/clients</li>
+            <li><strong>Integration:</strong> Connect with deployment tools</li>
+            <li><strong>Free:</strong> GitHub is free for public and private repos</li>
+        </ul>
+        <p><strong>Total time:</strong> ~10 minutes</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step">
+        <div class="step-header">
+            <div class="step-number">1</div>
+            <div>
+                <h2 class="step-title">Create GitHub Account (if needed)</h2>
+                <span class="time-badge">⏱️ 2 minutes</span>
+            </div>
+        </div>
+
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Already have a GitHub account? Check this and skip to Step 2!</span>
+        </div>
+
+        <p>If you don't have a GitHub account yet:</p>
+        <ol>
+            <li>Go to <a href="https://github.com/signup" target="_blank">https://github.com/signup</a></li>
+            <li>Enter your email address</li>
+            <li>Create a password</li>
+            <li>Choose a username (suggestion: <code>harriscj</code> or <code>everdiligent</code>)</li>
+            <li>Verify your account (email verification)</li>
+            <li>Choose the free plan</li>
+        </ol>
+
+        <div class="success">
+            <h4>✅ Account Created!</h4>
+            <p>You're ready to create your first repository!</p>
+        </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+        <div class="step-header">
+            <div class="step-number">2</div>
+            <div>
+                <h2 class="step-title">Create New Repository</h2>
+                <span class="time-badge">⏱️ 2 minutes</span>
+            </div>
+        </div>
+
+        <h3>On GitHub Website:</h3>
+        <ol>
+            <li>Go to <a href="https://github.com/new" target="_blank">https://github.com/new</a> (or click the <strong>+</strong> in top right → <strong>New repository</strong>)</li>
+            <li>Fill in the details:</li>
+        </ol>
+
+        <div class="info">
+            <h4>Repository Settings:</h4>
+            <table style="width: 100%; color: #fafaf9;">
+                <tr>
+                    <td style="padding: 10px; width: 200px;"><strong>Repository name:</strong></td>
+                    <td style="padding: 10px;"><code style="background: #000; padding: 4px 8px; border-radius: 4px;">sovereign-standard</code></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Description:</strong></td>
+                    <td style="padding: 10px;"><code style="background: #000; padding: 4px 8px; border-radius: 4px;">The Sovereign Standard - War Chest & Secure Access Portal</code></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Visibility:</strong></td>
+                    <td style="padding: 10px;"><strong>Private</strong> (recommended) or Public</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Initialize with README:</strong></td>
+                    <td style="padding: 10px;"><strong>❌ NO</strong> (uncheck - we'll add our own)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Add .gitignore:</strong></td>
+                    <td style="padding: 10px;"><strong>❌ NO</strong> (we'll create our own)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Choose a license:</strong></td>
+                    <td style="padding: 10px;"><strong>❌ None</strong> (optional, can add later)</td>
+                </tr>
+            </table>
+        </div>
+
+        <ol start="3">
+            <li>Click <strong>Create repository</strong></li>
+        </ol>
+
+        <div class="success">
+            <h4>✅ Repository Created!</h4>
+            <p>You'll see a page with setup instructions. Keep this tab open - we'll use it in Step 4.</p>
+            <p>Your repo URL will be: <code>https://github.com/[your-username]/sovereign-standard</code></p>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ Private vs Public Repository</h4>
+            <p><strong>Private (Recommended):</strong></p>
+            <ul>
+                <li>Only you can see the code</li>
+                <li>Good for proprietary projects</li>
+                <li>Keeps your Supabase keys private</li>
+                <li><strong>This is what I recommend for this project!</strong></li>
+            </ul>
+            <p><strong>Public:</strong></p>
+            <ul>
+                <li>Anyone can see your code</li>
+                <li>Good for open source projects</li>
+                <li>Can showcase your work</li>
+                <li>⚠️ <strong>WARNING:</strong> Don't use if you have API keys in your code!</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+        <div class="step-header">
+            <div class="step-number">3</div>
+            <div>
+                <h2 class="step-title">Create .gitignore File</h2>
+                <span class="time-badge">⏱️ 1 minute</span>
+            </div>
+        </div>
+
+        <p>This file tells Git which files to <strong>NOT</strong> upload to GitHub.</p>
+
+        <h3>In your <code>sovereign-platform</code> folder:</h3>
+        <p>Create a new file called <code>.gitignore</code> (yes, with the dot at the start!)</p>
+
+        <div class="warning">
+            <h4>⚠️ Important: Include the Dot!</h4>
+            <p>The filename is: <code>.gitignore</code> (not <code>gitignore</code>)</p>
+            <p><strong>On Windows:</strong> You may need to save it as <code>".gitignore"</code> (with quotes) in Notepad</p>
+        </div>
+
+        <p>Copy this content into the file:</p>
+
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+.cache/
+
+# Environment variables (IMPORTANT - keeps secrets safe!)
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Temporary files
+*.log
+*.tmp
+.temp/
+
+# Documentation files (optional - remove if you want to include)
+*.md
+!README.md
+
+# Editor backup files
+*~
+.*.swp
+.*.swo`)">📋 Copy .gitignore Content</button>
+            <code style="white-space: pre; display: block;"># Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+.cache/
+
+# Environment variables (IMPORTANT - keeps secrets safe!)
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Temporary files
+*.log
+*.tmp
+.temp/
+
+# Documentation files (optional - remove if you want to include)
+*.md
+!README.md
+
+# Editor backup files
+*~
+.*.swp
+.*.swo</code>
+        </div>
+
+        <div class="info">
+            <h4>📝 What Gets Ignored:</h4>
+            <ul>
+                <li><strong>node_modules/</strong> - Dependencies (huge folder, can be reinstalled)</li>
+                <li><strong>dist/</strong> - Build files (regenerated on each build)</li>
+                <li><strong>.env files</strong> - Environment variables (contains secrets!)</li>
+                <li><strong>.firebase/</strong> - Firebase cache</li>
+                <li><strong>System files</strong> - .DS_Store, Thumbs.db, etc.</li>
+                <li><strong>.md files</strong> - The guide files I created (optional)</li>
+            </ul>
+        </div>
+
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>.gitignore file created in project root</span>
+        </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+        <div class="step-header">
+            <div class="step-number">4</div>
+            <div>
+                <h2 class="step-title">Create README.md (Optional but Recommended)</h2>
+                <span class="time-badge">⏱️ 2 minutes</span>
+            </div>
+        </div>
+
+        <p>A README file explains what your project is. Professional and helpful!</p>
+
+        <p>Create a file called <code>README.md</code> in your project root:</p>
+
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `# The Sovereign Standard
+
+The Sovereign Standard is a sovereign-themed platform featuring a War Chest for crypto payments and a Secure Access Portal for authentication.
+
+## 🚀 Live Site
+
+**[https://sovray.com](https://sovray.com)**
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React + TypeScript + Tailwind CSS
+- **Backend:** Supabase (Database, Auth, Storage)
+- **Hosting:** Google Cloud VM (Compute Engine)
+- **Authentication:** Email/Password + Google OAuth
+
+## ✨ Features
+
+- 🏛️ Sovereign-themed dark aesthetic
+- 💰 War Chest (crypto payment system)
+- 🔐 Secure Access Portal with Google OAuth
+- 📜 Terms of Sovereign Service (mandatory gatekeeper)
+- 📰 Intel Feed with moderation
+- ✍️ Manifesto with digital signatures
+- 👑 Admin dashboard with Level 5 clearance
+- 🔄 Complete password reset functionality
+
+## 📦 Installation
+
+\`\`\`bash
+# Clone the repository
+git clone https://github.com/[your-username]/sovereign-standard.git
+
+# Navigate to project
+cd sovereign-standard
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+\`\`\`
+
+## 🔧 Configuration
+
+This project requires Supabase credentials. Contact the project admin for access.
+
+## 📄 License
+
+© Ever Diligent Consulting, LLC - All Rights Reserved
+
+## 👨‍💼 Admin
+
+For admin access or questions, contact: harriscj@everdiligentconsulting.com`)">📋 Copy README Content</button>
+            <code style="white-space: pre; display: block;"># The Sovereign Standard
+
+The Sovereign Standard is a sovereign-themed platform featuring a War Chest for crypto payments and a Secure Access Portal for authentication.
+
+## 🚀 Live Site
+
+**[https://sovray.com](https://sovray.com)**
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React + TypeScript + Tailwind CSS
+- **Backend:** Supabase (Database, Auth, Storage)
+- **Hosting:** Google Cloud VM (Compute Engine)
+- **Authentication:** Email/Password + Google OAuth
+
+## ✨ Features
+
+- 🏛️ Sovereign-themed dark aesthetic
+- 💰 War Chest (crypto payment system)
+- 🔐 Secure Access Portal with Google OAuth
+- 📜 Terms of Sovereign Service (mandatory gatekeeper)
+- 📰 Intel Feed with moderation
+- ✍️ Manifesto with digital signatures
+- 👑 Admin dashboard with Level 5 clearance
+- 🔄 Complete password reset functionality
+
+## 📦 Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/[your-username]/sovereign-standard.git
+
+# Navigate to project
+cd sovereign-standard
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+## 🔧 Configuration
+
+This project requires Supabase credentials. Contact the project admin for access.
+
+## 📄 License
+
+© Ever Diligent Consulting, LLC - All Rights Reserved
+
+## 👨‍💼 Admin
+
+For admin access or questions, contact: harriscj@everdiligentconsulting.com</code>
+        </div>
+
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>README.md file created (optional)</span>
+        </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+        <div class="step-header">
+            <div class="step-number">5</div>
+            <div>
+                <h2 class="step-title">Initialize Git & Make First Commit</h2>
+                <span class="time-badge">⏱️ 2 minutes</span>
+            </div>
+        </div>
+
+        <h3>Open Terminal/Command Prompt</h3>
+        <p>Navigate to your <code>sovereign-platform</code> folder:</p>
+
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'cd sovereign-platform')">📋 Copy</button>
+            <code>cd sovereign-platform</code>
+        </div>
+
+        <h3>Step-by-step Git commands:</h3>
+
+        <h4>1️⃣ Initialize Git repository:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git init')">📋 Copy</button>
+            <code>git init</code>
+        </div>
+        <p>✅ Creates a new Git repository in your folder</p>
+
+        <h4>2️⃣ Configure your Git identity (first time only):</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git config --global user.name \"Your Name\"')">📋 Copy</button>
+            <code>git config --global user.name "Your Name"</code>
+        </div>
+        <p><strong>Replace "Your Name"</strong> with your actual name (e.g., "Chris Harris")</p>
+
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git config --global user.email \"your.email@example.com\"')">📋 Copy</button>
+            <code>git config --global user.email "your.email@example.com"</code>
+        </div>
+        <p><strong>Replace with your email</strong> (use the same email as your GitHub account)</p>
+
+        <h4>3️⃣ Add all files to Git:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git add .')">📋 Copy</button>
+            <code>git add .</code>
+        </div>
+        <p>✅ Stages all files for commit (respects .gitignore)</p>
+
+        <h4>4️⃣ Check what will be committed (optional):</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git status')">📋 Copy</button>
+            <code>git status</code>
+        </div>
+        <p>📄 Shows you which files will be committed</p>
+
+        <div class="info">
+            <h4>✅ You Should See:</h4>
+            <ul>
+                <li>All your .tsx files (green)</li>
+                <li>package.json, vite.config.js, etc. (green)</li>
+                <li>styles/globals.css (green)</li>
+            </ul>
+            <h4>❌ You Should NOT See:</h4>
+            <ul>
+                <li>node_modules/ folder</li>
+                <li>dist/ folder</li>
+                <li>.firebase/ folder</li>
+                <li>The .md guide files (if you listed them in .gitignore)</li>
+            </ul>
+        </div>
+
+        <h4>5️⃣ Make your first commit:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git commit -m \"Initial commit: The Sovereign Standard\"')">📋 Copy</button>
+            <code>git commit -m "Initial commit: The Sovereign Standard"</code>
+        </div>
+        <p>✅ Saves a snapshot of your code with a message</p>
+
+        <div class="success">
+            <h4>✅ Success Message:</h4>
+            <p>You should see something like:</p>
+            <pre style="color: #22c55e; margin: 0;">[main (root-commit) abc1234] Initial commit: The Sovereign Standard
+ 67 files changed, 5000+ insertions(+)
+ create mode 100644 App.tsx
+ create mode 100644 package.json
+ ...</pre>
+        </div>
+
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Git initialized</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Git identity configured</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Files added and committed</span>
+        </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+        <div class="step-header">
+            <div class="step-number">6</div>
+            <div>
+                <h2 class="step-title">Connect to GitHub & Push</h2>
+                <span class="time-badge">⏱️ 2 minutes</span>
+            </div>
+        </div>
+
+        <h3>Set the main branch name:</h3>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git branch -M main')">📋 Copy</button>
+            <code>git branch -M main</code>
+        </div>
+        <p>✅ Renames the default branch to "main"</p>
+
+        <h3>Connect to your GitHub repository:</h3>
+        <p>Replace <code>[your-username]</code> with your actual GitHub username:</p>
+
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git remote add origin https://github.com/[your-username]/sovereign-standard.git')">📋 Copy</button>
+            <code>git remote add origin https://github.com/[your-username]/sovereign-standard.git</code>
+        </div>
+
+        <div class="info">
+            <h4>💡 Example:</h4>
+            <p>If your GitHub username is <code>harriscj</code>, the command would be:</p>
+            <code style="background: #000; padding: 8px 12px; border-radius: 4px; display: block; margin: 10px 0;">git remote add origin https://github.com/harriscj/sovereign-standard.git</code>
+        </div>
+
+        <h3>Push your code to GitHub:</h3>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git push -u origin main')">📋 Copy</button>
+            <code>git push -u origin main</code>
+        </div>
+
+        <p>🔐 GitHub will ask for authentication:</p>
+
+        <div class="warning">
+            <h4>🔑 GitHub Authentication</h4>
+            <p>GitHub no longer accepts passwords. You need to use a <strong>Personal Access Token</strong>:</p>
+            
+            <ol>
+                <li>Go to <a href="https://github.com/settings/tokens" target="_blank">https://github.com/settings/tokens</a></li>
+                <li>Click <strong>Generate new token</strong> → <strong>Generate new token (classic)</strong></li>
+                <li>Give it a name: <code>Sovereign Standard Deploy</code></li>
+                <li>Set expiration: <code>90 days</code> (or your preference)</li>
+                <li>Check these scopes:
+                    <ul>
+                        <li>✅ <strong>repo</strong> (full control of private repositories)</li>
+                    </ul>
+                </li>
+                <li>Click <strong>Generate token</strong> at the bottom</li>
+                <li><strong>⚠️ COPY THE TOKEN IMMEDIATELY!</strong> You won't see it again!</li>
+            </ol>
+
+            <p><strong>When prompted for password:</strong> Paste your <strong>Personal Access Token</strong> (not your GitHub password)</p>
+        </div>
+
+        <div class="success">
+            <h4>✅ Success! Your Code is on GitHub!</h4>
+            <p>You should see:</p>
+            <pre style="color: #22c55e; margin: 0;">Enumerating objects: 70, done.
+Counting objects: 100% (70/70), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (65/65), done.
+Writing objects: 100% (70/70), 50.23 KiB | 5.02 MiB/s, done.
+Total 70 (delta 5), reused 0 (delta 0)
+To https://github.com/[your-username]/sovereign-standard.git
+ * [new branch]      main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.</pre>
+        </div>
+
+        <h3>Verify on GitHub:</h3>
+        <ol>
+            <li>Go to <code>https://github.com/[your-username]/sovereign-standard</code></li>
+            <li>You should see all your files!</li>
+            <li>Your README.md will be displayed on the main page</li>
+        </ol>
+
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Remote repository connected</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Personal Access Token created</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Code pushed to GitHub successfully</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <span>Files visible on GitHub.com</span>
+        </div>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="step">
+        <div class="step-header">
+            <div class="step-number">7</div>
+            <div>
+                <h2 class="step-title">Future Updates - Git Workflow</h2>
+                <span class="time-badge">⏱️ Learn this for later</span>
+            </div>
+        </div>
+
+        <p>Whenever you make changes to your code, follow this workflow:</p>
+
+        <h3>The 3-Step Git Workflow:</h3>
+
+        <h4>1️⃣ Check what changed:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git status')">📋 Copy</button>
+            <code>git status</code>
+        </div>
+        <p>Shows which files you modified</p>
+
+        <h4>2️⃣ Stage your changes:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git add .')">📋 Copy</button>
+            <code>git add .</code>
+        </div>
+        <p>Adds all changed files (or replace <code>.</code> with specific filename)</p>
+
+        <h4>3️⃣ Commit with a message:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git commit -m \"Describe what you changed\"')">📋 Copy</button>
+            <code>git commit -m "Describe what you changed"</code>
+        </div>
+
+        <div class="info">
+            <h4>💡 Good Commit Message Examples:</h4>
+            <ul>
+                <li><code>"Fix Google OAuth 403 error"</code></li>
+                <li><code>"Add new manifesto signature feature"</code></li>
+                <li><code>"Update admin dashboard styling"</code></li>
+                <li><code>"Fix password reset email template"</code></li>
+            </ul>
+        </div>
+
+        <h4>4️⃣ Push to GitHub:</h4>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git push')">📋 Copy</button>
+            <code>git push</code>
+        </div>
+        <p>Uploads your changes to GitHub</p>
+
+        <h3>📦 Complete Update Workflow:</h3>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, `# Make your code changes, then:
+
+git status              # See what changed
+git add .               # Stage all changes
+git commit -m "Brief description of changes"
+git push                # Upload to GitHub
+
+# Then deploy to Firebase:
+npm run build
+firebase deploy --only hosting`)">📋 Copy Complete Workflow</button>
+            <code style="white-space: pre; display: block;"># Make your code changes, then:
+
+git status              # See what changed
+git add .               # Stage all changes
+git commit -m "Brief description of changes"
+git push                # Upload to GitHub
+
+# Then deploy to Firebase:
+npm run build
+firebase deploy --only hosting</code>
+        </div>
+
+        <h3>🔄 Pull Changes (if working from multiple computers):</h3>
+        <div class="command-box">
+            <button class="copy-btn" onclick="copyCode(this, 'git pull')">📋 Copy</button>
+            <code>git pull</code>
+        </div>
+        <p>Downloads latest changes from GitHub</p>
+    </div>
+
+    <!-- BONUS -->
+    <div class="step" style="border-color: #22c55e;">
+        <div class="step-header">
+            <div class="step-number">✅</div>
+            <div>
+                <h2 class="step-title">You're All Set!</h2>
+            </div>
+        </div>
+
+        <div class="success">
+            <h4>🎉 Congratulations!</h4>
+            <p>Your Sovereign Standard code is now:</p>
+            <ul>
+                <li>✅ Backed up on GitHub</li>
+                <li>✅ Version controlled</li>
+                <li>✅ Ready for collaboration</li>
+                <li>✅ Professional and organized</li>
+            </ul>
+        </div>
+
+        <h3>📚 What You've Learned:</h3>
+        <ul>
+            <li>How to create a GitHub repository</li>
+            <li>How to use .gitignore to protect sensitive files</li>
+            <li>How to make commits with Git</li>
+            <li>How to push code to GitHub</li>
+            <li>How to authenticate with Personal Access Tokens</li>
+            <li>The standard Git workflow for future changes</li>
+        </ul>
+
+        <h3>🔗 Your Repository:</h3>
+        <p style="font-size: 1.2em;">
+            <code>https://github.com/[your-username]/sovereign-standard</code>
+        </p>
+
+        <h3>🚀 Next Steps:</h3>
+        <ol>
+            <li>Now follow <strong>GOOGLE_CLOUD_DEPLOYMENT.html</strong> to deploy to sovray.com</li>
+            <li>Your code is safe on GitHub - continue development!</li>
+            <li>Remember to commit and push changes regularly</li>
+        </ol>
+    </div>
+
+    <div class="warning">
+        <h4>⚠️ Important Reminders</h4>
+        <ul>
+            <li><strong>Never commit sensitive files:</strong> .env, API keys, secrets</li>
+            <li><strong>Always use .gitignore:</strong> Prevents accidental commits</li>
+            <li><strong>Commit often:</strong> Small, frequent commits are better</li>
+            <li><strong>Write clear messages:</strong> Future you will thank you</li>
+            <li><strong>Keep your token safe:</strong> Treat Personal Access Token like a password</li>
+        </ul>
+    </div>
+
+    <script>
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('.checkbox');
+            checkbox.classList.toggle('checked');
+            element.classList.toggle('checked');
+        }
+
+        function copyCode(button, code) {
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+
+    <div style="text-align: center; margin: 40px 0; padding: 20px; background: #1c1917; border-radius: 8px;">
+        <button class="btn-primary" onclick="window.print()">🖨️ Print This Guide</button>
+        <button class="btn-primary" onclick="window.open('https://github.com', '_blank')">🌐 Open GitHub</button>
+    </div>
+
+</body>
+</html>

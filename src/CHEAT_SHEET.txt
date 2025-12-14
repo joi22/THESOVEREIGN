@@ -1,0 +1,222 @@
+================================================================================
+                SOVEREIGN STANDARD - DEPLOYMENT CHEAT SHEET
+================================================================================
+
+PROJECT INFO
+────────────────────────────────────────────────────────────────────────────
+  Supabase Project ID:  scmkektkoqjaumjrcghh
+  Edge Function Name:   make-server-4240c378
+  Your Domain:          sovray.com
+  VM IP:                35.188.226.45
+  Admin Email:          harriscj@everdiligentconsulting.com
+
+API ENDPOINTS
+────────────────────────────────────────────────────────────────────────────
+  Base URL:    https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378
+  Health:      /health
+  Google Auth: /auth/google/config
+  Manifesto:   /manifesto
+  Intel:       /intel
+  Briefings:   /briefings
+  Archives:    /archives
+
+DEPLOY (Choose One Method)
+────────────────────────────────────────────────────────────────────────────
+  Script:      ./deploy.sh  (Mac/Linux)  or  deploy.bat  (Windows)
+  
+  Manual CLI:  supabase functions deploy make-server-4240c378 \
+               --project-ref scmkektkoqjaumjrcghh
+  
+  Dashboard:   https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh/functions
+               (Copy code from /supabase/functions/make-server-4240c378/index.tsx)
+
+VERIFY DEPLOYMENT
+────────────────────────────────────────────────────────────────────────────
+  Test Script: ./test-endpoints.sh  (Mac/Linux)  or  test-endpoints.bat  (Windows)
+  
+  Manual Test: curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/health
+               Expected: {"status":"ok"}
+
+VIEW LOGS
+────────────────────────────────────────────────────────────────────────────
+  Watch Live:  supabase functions logs make-server-4240c378 --follow
+  View Recent: supabase functions logs make-server-4240c378
+
+COMMON COMMANDS
+────────────────────────────────────────────────────────────────────────────
+  Install CLI:     npm install -g supabase
+  Login:           supabase login
+  Link Project:    supabase link --project-ref scmkektkoqjaumjrcghh
+  List Functions:  supabase functions list
+  Deploy:          supabase functions deploy make-server-4240c378 --project-ref scmkektkoqjaumjrcghh
+  Logs:            supabase functions logs make-server-4240c378
+
+TROUBLESHOOTING
+────────────────────────────────────────────────────────────────────────────
+  "Failed to fetch"         → Deploy the function
+  "HTTP error 405"          → Deploy the function
+  "Server offline"          → Deploy the function
+  "CLI not found"           → npm install -g supabase
+  "Not authenticated"       → supabase login
+  "Project not linked"      → supabase link --project-ref scmkektkoqjaumjrcghh
+  "404 after deployment"    → Wait 30 seconds, verify function name
+  
+  Full guide: See TROUBLESHOOTING.md
+
+DOCUMENTATION FILES
+────────────────────────────────────────────────────────────────────────────
+  Quick Start:       START_HERE.md
+  Fast Deploy:       QUICK_DEPLOY.md
+  Detailed Guide:    DEPLOYMENT_GUIDE.md
+  Checklist:         DEPLOYMENT_CHECKLIST.md
+  Troubleshooting:   TROUBLESHOOTING.md
+  File Index:        INDEX.md
+  Flowchart:         DEPLOYMENT_FLOWCHART.txt
+  Summary:           DEPLOYMENT_SUMMARY.txt
+  This file:         CHEAT_SHEET.txt
+
+VERIFICATION CHECKLIST
+────────────────────────────────────────────────────────────────────────────
+  [ ] Health endpoint returns {"status":"ok"}
+  [ ] Google config returns clientId
+  [ ] No console errors in browser
+  [ ] Login modal works
+  [ ] Terms checkbox enforced
+  [ ] Google OAuth shows sovray.com (not Supabase URL)
+  [ ] Manifesto signatures load
+  [ ] Intel feed displays
+
+IMPORTANT LINKS
+────────────────────────────────────────────────────────────────────────────
+  Dashboard:   https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh
+  Functions:   https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh/functions
+  Database:    https://supabase.com/dashboard/project/scmkektkoqjaumjrcghh/database/tables
+  Your Site:   https://sovray.com
+
+ENVIRONMENT VARIABLES (Already Set)
+────────────────────────────────────────────────────────────────────────────
+  ✅ SUPABASE_URL
+  ✅ SUPABASE_ANON_KEY
+  ✅ SUPABASE_SERVICE_ROLE_KEY
+  ✅ GOOGLE_CLIENT_ID
+  ✅ GOOGLE_CLIENT_SECRET
+
+QUICK DEPLOYMENT (Copy-Paste)
+────────────────────────────────────────────────────────────────────────────
+
+  # 1. Install CLI (if not installed)
+  npm install -g supabase
+
+  # 2. Login
+  supabase login
+
+  # 3. Deploy
+  supabase functions deploy make-server-4240c378 --project-ref scmkektkoqjaumjrcghh
+
+  # 4. Test
+  curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/health
+
+  # 5. View logs
+  supabase functions logs make-server-4240c378
+
+FASTEST METHOD
+────────────────────────────────────────────────────────────────────────────
+  chmod +x deploy.sh && ./deploy.sh    (Mac/Linux)
+  deploy.bat                            (Windows)
+
+CURRENT ERRORS (Will be fixed after deployment)
+────────────────────────────────────────────────────────────────────────────
+  ❌ Failed to fetch
+  ❌ HTTP error! status: 405
+  ❌ Server offline. Please ensure Supabase Edge Function is deployed
+
+WHAT GETS FIXED
+────────────────────────────────────────────────────────────────────────────
+  ✅ All API calls work
+  ✅ Login/signup functional
+  ✅ Google OAuth with sovray.com
+  ✅ Manifesto signatures work
+  ✅ Intel feed loads
+  ✅ Archives functional
+  ✅ No console errors
+
+TIMELINE
+────────────────────────────────────────────────────────────────────────────
+  Script deployment:     2-5 minutes
+  Manual CLI:            3-7 minutes
+  Dashboard:             5-10 minutes
+  Testing:               2-3 minutes
+
+KEY FILES TO DEPLOY
+────────────────────────────────────────────────────────────────────────────
+  /supabase/functions/make-server-4240c378/index.tsx     (Main server code)
+  /supabase/functions/make-server-4240c378/kv_store.tsx  (Database helper)
+
+TESTING COMMANDS
+────────────────────────────────────────────────────────────────────────────
+  # Test health
+  curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/health
+  
+  # Test Google config
+  curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/auth/google/config
+  
+  # Test manifesto
+  curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/manifesto
+  
+  # Test intel
+  curl https://scmkektkoqjaumjrcghh.supabase.co/functions/v1/make-server-4240c378/intel
+  
+  # Run all tests
+  ./test-endpoints.sh  (Mac/Linux)  or  test-endpoints.bat  (Windows)
+
+DATABASE INFO
+────────────────────────────────────────────────────────────────────────────
+  Table Name:      kv_store_4240c378
+  Schema:          key (TEXT), value (JSONB)
+  Storage Bucket:  make-4240c378-archives
+
+ADMIN FEATURES
+────────────────────────────────────────────────────────────────────────────
+  Admin Email:     harriscj@everdiligentconsulting.com
+  Can moderate:    Manifesto signatures, Intel posts
+  Can manage:      Archives, Briefings
+  Auto-approve:    Intel posts
+
+GOOGLE OAUTH SETUP
+────────────────────────────────────────────────────────────────────────────
+  Type:            Custom (bypasses Supabase OAuth)
+  Shows:           sovray.com (not Supabase domain)
+  Redirect URI:    https://sovray.com/auth/callback
+  Component:       GoogleCallback.tsx handles callback
+  Server Route:    POST /make-server-4240c378/auth/google
+
+SUCCESS INDICATORS
+────────────────────────────────────────────────────────────────────────────
+  ✅ curl health endpoint returns {"status":"ok"}
+  ✅ Browser console has no errors
+  ✅ Login modal appears
+  ✅ Google sign-in works (shows sovray.com)
+  ✅ Terms checkbox visible and required
+  ✅ Manifesto loads signatures
+  ✅ Intel feed displays
+
+WHAT'S ALREADY DONE
+────────────────────────────────────────────────────────────────────────────
+  ✅ All server code written
+  ✅ All routes implemented
+  ✅ CORS configured
+  ✅ Environment variables set
+  ✅ Frontend configured
+  ✅ Custom Google OAuth implemented
+  ✅ Terms enforcement added
+  ⏳ Just needs deployment!
+
+NEXT STEP
+────────────────────────────────────────────────────────────────────────────
+  Run deployment script OR use manual CLI commands above
+
+TIME TO DEPLOY: ~5 minutes
+
+================================================================================
+                    READY? RUN: ./deploy.sh or deploy.bat
+================================================================================
